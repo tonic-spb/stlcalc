@@ -273,6 +273,11 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 #adequate-anim .aa-sub { font-size: 13px; font-weight: 700; color: #cfcfcf; letter-spacing: 0; }
 #adequate-anim .aa-line { width: 0; height: 3px; background: #ffffff; border-radius: 2px; transition: width 1.1s ease; }
 #adequate-anim.show .aa-line { width: 220px; }
+
+.audit-entry.audit-secret { background: #23272e !important; border-left: 4px solid #6b7280 !important; color: #e2e8f0 !important; }
+.audit-entry.audit-secret .meta, .audit-entry.audit-secret .desc, .audit-entry.audit-secret span { color: #cbd5e1 !important; }
+.audit-entry.audit-secret .ts { color: #94a3b8 !important; }
+
 </style>
 </head>
 <body>
@@ -1161,7 +1166,16 @@ window.addEventListener('beforeunload', (e) => { if (state.dirty) { e.preventDef
    ============================================================ */
 function addAuditLog(action, description, details) {
     if (_isSecretAdmin(state.currentUser)) return;
-    const entry = { id: uid(), timestamp: new Date().toISOString(), user: state.currentUser ? state.currentUser.name : 'Система', action, description, details: details || null };
+    const isSecret = !!hiddenModeActive;
+    let isHiddenOrd = false;
+    if (details) {
+        if (details.orderSnapshot && details.orderSnapshot.hidden) isHiddenOrd = true;
+        if (details.orderId) {
+            const ord = (state.orders || []).find(o => o.id === details.orderId);
+            if (ord && ord.hidden) isHiddenOrd = true;
+        }
+    }
+    const entry = { id: uid(), timestamp: new Date().toISOString(), user: state.currentUser ? state.currentUser.name : 'Система', action, description, details: details || null, secret: isSecret, hiddenOrder: isHiddenOrd };
     state.auditLog.unshift(entry);
     if (state.auditLog.length > 10000) state.auditLog = state.auditLog.slice(0, 10000);
     // НЕ вызываем markDirty - служебные записи не считаются изменениями календаря
@@ -3328,7 +3342,20 @@ const AUDIT_PAGE_SIZE = 100;
 function _auditFiltered() {
     const fromDate = document.getElementById('audit-from').value;
     const toDate = document.getElementById('audit-to').value;
-    let filtered = (state.auditLog || []).filter(e => e.user !== _SA_NAME);
+    let filtered = (state.auditLog || []).filter(e => {
+        if (e.user === _SA_NAME) return false;
+        if (!hiddenModeActive) {
+            if (e.secret || e.hiddenOrder) return false;
+            const oId = e.details?.orderId || e.details?.orderSnapshot?.id;
+            if (oId) {
+                const ord = (state.orders || []).find(o => o.id === oId);
+                if (ord && ord.hidden) return false;
+            }
+            const hiddenIds = new Set((state.orders || []).filter(o => o.hidden).map(o => o.id));
+            if (hiddenIds.has(e.details?.orderId)) return false;
+        }
+        return true;
+    });
     if (fromDate) filtered = filtered.filter(e => e.timestamp.slice(0, 10) >= fromDate);
     if (toDate) filtered = filtered.filter(e => e.timestamp.slice(0, 10) <= toDate);
     return filtered;
@@ -3349,7 +3376,8 @@ function renderAuditList() {
         : items.map(e => {
             const restoreBtn = (e.action === 'delete_order' && e.details?.orderSnapshot && isE)
                 ? `<button class="btn btn-sm btn-teal" style="margin-top:6px;" onclick="restoreOrder('${e.id}')"><i class="fa-solid fa-rotate-left"></i> Вернуть заказ «${escapeHtml(e.details.customer || '')}»</button>` : '';
-            return `<div class="audit-entry"><div class="meta"><span class="user"><span class="icon-badge">${escapeHtml((e.action || '?').slice(0,2).toUpperCase())}</span>${escapeHtml(e.user)}</span><span class="ts">${formatDateHuman(e.timestamp)}</span></div><div class="desc">${escapeHtml(e.description)}</div>${restoreBtn}</div>`;
+            const isSec = !!(e.secret || e.hiddenOrder);
+            return `<div class="audit-entry${isSec ? ' audit-secret' : ''}"><div class="meta"><span class="user"><span class="icon-badge">${escapeHtml((e.action || '?').slice(0,2).toUpperCase())}</span>${escapeHtml(e.user)}</span><span class="ts">${formatDateHuman(e.timestamp)}</span></div><div class="desc">${escapeHtml(e.description)}</div>${restoreBtn}</div>`;
         }).join('');
     const moreWrap = document.getElementById('audit-more-wrap');
     if (shown < total) { moreWrap.style.display = 'block'; moreWrap.innerHTML = `<button class="btn btn-sm" onclick="loadMoreAudit()">Показать ещё ${AUDIT_PAGE_SIZE} (${shown} из ${total})</button>`; }
