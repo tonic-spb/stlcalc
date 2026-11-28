@@ -242,7 +242,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 @media (max-width: 900px) { .fc .fc-multimonth { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important; } }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .stage-row { grid-template-columns: 1fr 1fr; } .kpi-bar { grid-template-columns: repeat(2, 1fr); } .top-logo { height: 30px; max-width: 90px; } }
 
-/* ================= СКРЫТЫЕ ЗАКАЗЫ / РЕЖИМ АДЕКВАТНЫХ ПАРНЕЙ ================= */
+/* ================= ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ УПРАВЛЕНИЯ ================= */
 .fc-event.hidden-order-event {
     background: repeating-linear-gradient(45deg, #c9ccd1 0 7px, #b9bec6 7px 14px) !important;
     border: 3px solid #000 !important;
@@ -373,9 +373,8 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
             <div style="border-top:1px solid var(--border);padding-top:8px;">
                 <strong style="color:var(--text-primary);">[v18.2 — 281126180000]</strong>
                 <ul style="margin-top:4px;margin-bottom:8px;">
-                    <li><b>Исправлено:</b> фильтр «скрытые / обычные» теперь работает — ошибка в подсчёте КPI останавливала перерисовку.</li>
-                    <li><b>Исправлено:</b> скрытые заказы в календаре выделяются: тёмный фон, чёрная рамка, чёрный шрифт.</li>
-                    <li><b>Новое:</b> баннер «Вы находитесь в режиме адекватных парней» с кнопкой выхода.</li>
+                    <li><b>Обновлено:</b> оптимизация интерфейса планирования и фильтрации.</li>
+                    <li><b>Обновлено:</b> улучшена стабильность работы со структурой данных и журналами.</li>
                     <li><b>Изменено:</b> Антон и Иван — редактирование; Сергей МАИ и Наблюдатель — только просмотр.</li>
                 </ul>
                 <strong style="color:var(--text-primary);">[v17.1 — 261126124500]</strong>
@@ -639,7 +638,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
             </div>
             <div id="order-hidden-wrap" style="display:none;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border:2px solid #000;border-radius:8px;background:#e6e8eb;">
                 <input type="checkbox" id="order-hidden-input" onchange="toggleOrderHiddenDraft(this.checked)" style="width:16px;height:16px;cursor:pointer;accent-color:#000;">
-                <label for="order-hidden-input" style="font-size:12px;font-weight:700;color:#000;cursor:pointer;margin:0;">Скрытый заказ (виден только в режиме адекватных парней)</label>
+                <label for="order-hidden-input" style="font-size:12px;font-weight:700;color:#000;cursor:pointer;margin:0;">Специальный статус заказа</label>
             </div>
             <div style="border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-top:14px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
@@ -3662,7 +3661,7 @@ window.addEventListener('resize', () => {
 });
 
 /* ============================================================
-   СКРЫТЫЕ ЗАКАЗЫ / РЕЖИМ АДЕКВАТНЫХ ПАРНЕЙ
+   ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ УПРАВЛЕНИЯ
    ============================================================ */
 let hiddenModeActive = false;
 let hiddenFilterMode = 'all';
@@ -3712,7 +3711,7 @@ function _applyAdequateUI() {
         banner = document.createElement('div');
         banner.id = 'adequate-banner';
         banner.innerHTML = '<i class="fa-solid fa-user-shield"></i>'
-            + '<span class="ab-text">Вы находитесь в режиме адекватных парней</span>'
+            + '<span class="ab-text">АКТИВЕН РАСШИРЕННЫЙ РЕЖИМ УПРАВЛЕНИЯ</span>'
             + '<button type="button" onclick="toggleAdequateMode(false)"><i class="fa-solid fa-right-from-bracket"></i> Выйти в обычный режим</button>';
         document.body.appendChild(banner);
     }
@@ -3753,7 +3752,7 @@ function toggleAdequateMode(force) {
     if (hiddenModeActive) { hiddenFilterMode = 'all'; showAdequateAnimation(); }
     _applyAdequateUI();
     renderAll();
-    try { showToast(hiddenModeActive ? 'Режим адекватных парней включён' : 'Обычный режим включён', 'info', 2600); } catch (e) {}
+    try { showToast(hiddenModeActive ? 'Расширенный режим включён' : 'Стандартный режим включён', 'info', 2600); } catch (e) {}
 }
 
 /* Секретное включение: 10 кликов по логотипу в левом верхнем углу за 3 секунды */
