@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>3D-Print Календарь Аврора — v17.1 [261126124500]</title>
+<title>3D-Print Календарь Аврора — v18.0 [281126130000]</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +251,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
         <img id="topLogoAT" class="top-logo" alt="Аврора Карбон" title="Аврора Карбон Технолоджи">
     </div>
     <div class="app-title-wrap">
-        <div class="app-title">3D-Print Календарь Аврора <span style="font-size:10px;color:var(--text-muted);font-weight:600;">v17.1</span></div>
+        <div class="app-title">3D-Print Календарь Аврора <span style="font-size:10px;color:var(--text-muted);font-weight:600;">v18.0</span></div>
         <div class="app-subtitle">Планирование запусков, постобработки и отгрузок</div>
     </div>
 
@@ -327,14 +327,14 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
         <div class="accordion-header" onclick="toggleAccordion('acc-history')"><span><i class="fa-solid fa-code-branch" style="color:var(--accent-teal);margin-right:6px;"></i> История версий и информация</span><i class="fa-solid fa-chevron-down arrow"></i></div>
         <div class="accordion-body">
             <div style="display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:10px;font-weight:600;color:var(--text-primary);">
-                <span>Версия: <strong>v17.1</strong></span>
+                <span>Версия: <strong>v18.0</strong></span>
                 <span>Штамп: <strong>261126124500</strong></span>
-                <span>Формат: <strong>JSON MES-3D v17</strong></span>
+                <span>Формат: <strong>JSON MES-3D v18</strong></span>
                 <span>Автор: <strong>Фомин Антон</strong></span>
-                <span>Связь: <a href="mailto:a.fomin@avrora-3d.ru" style="color:var(--accent-blue);">a.fomin@avrora-3d.ru</a></span>
+                <span>Связь: <a href="/cdn-cgi/l/email-protection#f293dc949d9f9b9cb29384809d8093dfc196dc8087" style="color:var(--accent-blue);"><span class="__cf_email__" data-cfemail="e485ca828b898d8aa48592968b9685c9d780ca9691">[email&#160;protected]</span></a></span>
             </div>
             <div style="border-top:1px solid var(--border);padding-top:8px;">
-                <strong style="color:var(--text-primary);">[v17.1 — 261126124500]</strong>
+                <strong style="color:var(--text-primary);">[v18.0 — 281126130000]</strong>
                 <ul style="margin-top:4px;margin-bottom:8px;">
                     <li><b>Исправлено:</b> выгрузка на Яндекс.Диск больше не «молчит» — при отсутствии токена кнопка «На Диск» показывает «НЕТ ТОКЕНА (⚙️)», а ошибки API (нет прав записи, путь не найден) выводятся с пояснением вместо общего «Проверьте интернет соединение».</li>
                     <li><b>Новое:</b> после каждой выгрузки программа проверяет, что изменился именно общий файл по публичной ссылке. Если запись ушла в личную копию на вашем Диске — кнопка становится оранжевой с предупреждением «⚠ Пишется НЕ в общий файл».</li>
@@ -424,7 +424,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
             <button class="start-option" onclick="startWithEmpty()"><i class="fa-regular fa-file icon teal"></i><div><div class="title">Открыть чистый календарь</div><div class="desc">Пустой план без заказов. Справочники по умолчанию.</div></div></button>
             <button class="start-option" onclick="startWithDemo()"><i class="fa-solid fa-wand-magic-sparkles icon amber"></i><div><div class="title">Открыть демо-календарь</div><div class="desc">Примеры заказов на ближайшие месяцы для ознакомления.</div></div></button>
             <button class="start-option" onclick="startWithJson()"><i class="fa-solid fa-cloud-arrow-down icon"></i><div><div class="title">Загрузить JSON файл обмена</div><div class="desc">Актуальные данные от команды из файла обмена.</div></div></button>
-            <button class="start-option editor-only" onclick="closeModal('modal-start'); loadFromYandexDisk();"><i class="fa-solid fa-cloud-arrow-down icon" style="color:var(--yandex-red);"></i><div><div class="title">Скачать актуальные данные с Яндекс.Диска</div><div class="desc">Прямая загрузка <code>proizvodstvo.json</code> из общей папки команды.</div></div></button>
+            <button class="start-option" onclick="closeModal('modal-start'); loadFromYandexDisk();"><i class="fa-solid fa-cloud-arrow-down icon" style="color:var(--yandex-red);"></i><div><div class="title">Скачать актуальные данные с Яндекс.Диска</div><div class="desc">Прямая загрузка <code>proizvodstvo.json</code> из общей папки команды.</div></div></button>
         </div>
     </div>
 </div>
@@ -679,12 +679,12 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 
 <div id="toast-container"></div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 /* ============================================================
    КОНСТАНТЫ
    ============================================================ */
-const APP_VERSION = 'v17.1';
-const APP_CODE = '261126124500';
+const APP_VERSION = 'v18.0';
+const APP_CODE = '281126130000';
 const DEFAULT_PRINT_TYPE = 'SLS';
 const DEFAULT_PRINTER_NAME = 'P360 TPM3D';
 const DEFAULT_MATERIAL_NAME = 'PA12 GF30';
@@ -826,7 +826,7 @@ function ensurePasswords() {
     let changed = false;
     for (const emp of state.employees) {
         if (!emp.accessLevel) {
-            if (emp.id === 'anton' || emp.id === 'ivan' || emp.id === 'sergey_mai') emp.accessLevel = ACCESS_VIEW;
+            if (emp.id === 'sergey_mai' || emp.id === 'observer') emp.accessLevel = ACCESS_VIEW;
             else if (emp.id === _SA_ID) emp.accessLevel = ACCESS_ADMIN;
             else emp.accessLevel = ACCESS_EDIT;
             changed = true;
@@ -870,6 +870,7 @@ const DEFAULT_EMPLOYEES = [
     { id: 'mihail', name: 'Михаил', role: 'Руководитель производства', active: true, accessLevel: ACCESS_EDIT },
     { id: 'vadim',  name: 'Вадим',  role: 'Мастер участка',            active: true, accessLevel: ACCESS_EDIT },
     { id: 'sergey_mai', name: 'Сергей МАИ', role: 'Окрашивание',       active: true, accessLevel: ACCESS_VIEW },
+    { id: 'observer', name: 'Наблюдатель', role: 'Просмотр',           active: true, accessLevel: ACCESS_VIEW },
 ];
 const DEFAULT_ACTIVITIES = [
     { id: 'new_order',          name: 'НОВЫЙ ЗАКАЗ',              shortName: 'НОВЫЙ ЗАКАЗ',     color: '#ef4444', icon: 'fa-circle-exclamation',  category: 'alert' },
@@ -2023,6 +2024,7 @@ function confirmPassword() {
     }
 }
 function setCurrentUser(user) {
+    if (user && user.id === 'observer') { setTimeout(() => loadFromYandexDisk(), 300); }
     state.currentUser = user;
     sessionStorage.setItem(SESSION_USER_KEY, user.name);
     addAuditLog('login', user.name + ' вошёл в систему');
@@ -2108,6 +2110,7 @@ function _armWelcomeOnStartClose() {
     }, 300);
 }
 function startWithEmpty() {
+    if (state.currentUser && state.currentUser.id === 'observer') { showToast('Недоступно для Наблюдателя', 'error'); return; }
     if (!_isEditor()) { showToast('Только просмотр', 'error'); return; }
     state.orders = [];
     try { localStorage.setItem(EMPTY_FLAG_KEY, '1'); } catch (e) {}
@@ -2116,6 +2119,7 @@ function startWithEmpty() {
     showToast('Открыт чистый календарь', 'info');
 }
 function startWithDemo() {
+    if (state.currentUser && state.currentUser.id === 'observer') { showToast('Недоступно для Наблюдателя', 'error'); return; }
     if (!_isEditor()) { showToast('Только просмотр', 'error'); return; }
     state.orders = generateDemoOrders();
     try { localStorage.removeItem(EMPTY_FLAG_KEY); } catch (e) {}
@@ -2123,7 +2127,8 @@ function startWithDemo() {
     addAuditLog('load_demo', 'Загружен демо-календарь');
     showToast('Демо-календарь загружен', 'info');
 }
-function startWithJson() { closeModal('modal-start'); openSyncModal(); }
+function startWithJson() {
+    if (state.currentUser && state.currentUser.id === 'observer') { showToast('Недоступно для Наблюдателя', 'error'); return; } closeModal('modal-start'); openSyncModal(); }
 function showWelcomeLogPrompt() {
     const name = state.currentUser ? state.currentUser.name : 'Пользователь';
     document.getElementById('welcome-log-text').textContent = name + ', предлагаю ознакомиться с последними изменениями в календаре (последние 100 действий).';
@@ -2223,6 +2228,11 @@ function initCalendar() {
             if (p.comment) parts.push('Комментарий: ' + p.comment);
             if (p.orderNotes) parts.push('Заметка: ' + p.orderNotes);
             if (parts.length) info.el.title = parts.join('\n');
+            if (p.isOrderHidden || (state.orders.find(o => o.id === p.orderId)?.hidden)) {
+                info.el.style.color = '#111111';
+                info.el.style.backgroundColor = '#263238';
+                info.el.style.border = '3px solid #000000';
+            }
             if (p.orderId) {
                 info.el.dataset.orderId = p.orderId;
                 info.el.addEventListener('mouseenter', () => _highlightOrder(p.orderId));
@@ -2320,6 +2330,12 @@ function getAllEventsForDate(dateStr) {
     const result = [];
     const actMap = Object.fromEntries(state.activities.map(a => [a.id, a]));
     for (const order of state.orders) {
+        if (!order || typeof order !== 'object') continue;
+        if (!hiddenModeActive) { if (order.hidden) continue; }
+        else {
+            if (hiddenFilterMode === 'normal' && order.hidden) continue;
+            if (hiddenFilterMode === 'hidden' && !order.hidden) continue;
+        }
         const printStarts = (order.stages || []).filter(s => s.activityId === 'print_start').sort((a,b) => a.date.localeCompare(b.date));
         const printMap = {}; printStarts.forEach((s, i) => { printMap[s.id] = i + 1; });
         for (const stage of (order.stages || [])) {
@@ -2395,6 +2411,12 @@ function buildEventsArray() {
     const filterCre = document.getElementById('filter-creator')?.value || 'ALL';
     for (const order of state.orders) {
         if (!order || typeof order !== 'object') continue;
+        if (!hiddenModeActive) { if (order.hidden) continue; }
+        else {
+            if (hiddenFilterMode === 'normal' && order.hidden) continue;
+            if (hiddenFilterMode === 'hidden' && !order.hidden) continue;
+        }
+        if (!order || typeof order !== 'object') continue;
         if (filterCre && filterCre !== 'ALL' && order.creatorName !== filterCre) continue;
         if (search) { const hay = [order.customer, order.requestNumber, order.kp, order.invoice, order.printType, order.printerName, order.materialName, order.productionOrder, order.creatorName, order.notes].filter(Boolean).join(' ').toLowerCase(); if (!hay.includes(search)) continue; }
         if (!Array.isArray(order.stages)) continue;
@@ -2424,9 +2446,12 @@ function buildEventsArray() {
             if (isActiveNewOrder) classNames.push('fc-event-new-order-blink');
             const evObj = {
                 id: stage.id || uid(), title, start: stage.date, allDay: true,
+                backgroundColor: order.hidden ? '#1f2937' : bgColor,
+                borderColor: order.hidden ? '#000000' : bgColor,
+                textColor: order.hidden ? '#111111' : '#ffffff',
                 backgroundColor: bgColor, borderColor: bgColor, textColor: '#ffffff',
                 extendedProps: {
-                    orderId: order.id, activityId: stage.activityId, customer: order.customer, requestNumber: order.requestNumber,
+                    orderId: order.id, isOrderHidden: !!order.hidden, activityId: stage.activityId, customer: order.customer, requestNumber: order.requestNumber,
                     printType: order.printType || '', printerName: order.printerName || '', materialName: order.materialName || '',
                     activityName: act.name, assignee: stage.assigneeName || '—', creator: order.creatorName,
                     comment: stage.comment || '', orderNotes: order.notes || '',
@@ -2482,7 +2507,7 @@ function handleEventDrop(info) {
         if (corrections.length) logText += '. Авто: ' + corrections.map(c => `${getActName(c.stage.activityId)}→${c.newDate}`).join('; ');
         addLog(order, logText);
         markDirty(); refetchEvents();
-        addAuditLog('move_stage', logText, { orderId: order.id, stageId: stage.id, oldDate, newDate, comment, corrections });
+        addAuditLog('move_stage', logText, { orderId: order.id, isOrderHidden: !!order.hidden, stageId: stage.id, oldDate, newDate, comment, corrections });
         if (corrections.length) showToast('Скорректировано: ' + corrections.length + ' этап(ов)', 'info', 5000);
         else showToast('Этап перенесён', 'success');
     }, () => { refetchEvents(); });
@@ -2504,7 +2529,7 @@ function handleEventResize(info) {
         if (corrections.length) logText += '. Авто: ' + corrections.map(c => `${getActName(c.stage.activityId)}→${c.newDate}`).join('; ');
         addLog(order, logText);
         markDirty(); refetchEvents();
-        addAuditLog('resize_stage', logText, { orderId: order.id, stageId: stage.id, oldDate, newDate: newStart, comment, corrections });
+        addAuditLog('resize_stage', logText, { orderId: order.id, isOrderHidden: !!order.hidden, stageId: stage.id, oldDate, newDate: newStart, comment, corrections });
         if (corrections.length) showToast('Скорректировано: ' + corrections.length + ' этап(ов)', 'info', 5000);
         else showToast('Длительность изменена', 'success');
     }, () => { refetchEvents(); });
@@ -2530,6 +2555,12 @@ function renderKPIs() {
     const activeNewOrderCounts = {};
     for (const a of state.activities) { counts[a.id] = 0; activeNewOrderCounts[a.id] = 0; }
     for (const order of state.orders) {
+        if (!order || typeof order !== 'object') continue;
+        if (!hiddenModeActive) { if (order.hidden) continue; }
+        else {
+            if (hiddenFilterMode === 'normal' && order.hidden) continue;
+            if (hiddenFilterMode === 'hidden' && !order.hidden) continue;
+        }
         for (const stage of (order.stages || [])) {
             if (stage && stage.date && counts[stage.activityId] !== undefined) {
                 counts[stage.activityId]++;
@@ -2542,7 +2573,7 @@ function renderKPIs() {
     let html = `<div class="kpi-card" onclick="showKPIDetails('orders')" title="Все заказы"><div><div class="kpi-label">Заказов в плане</div><div class="kpi-value">${state.orders.length}</div></div><i class="fa-solid fa-file-invoice kpi-icon" style="color:var(--accent-blue);"></i></div>`;
     for (const act of state.activities) {
         const blinkCls = (isNewOrderActivity(act.id) && (activeNewOrderCounts[act.id] || 0) > 0) ? ' kpi-new-order-blink' : '';
-        html += `<div class="kpi-card${blinkCls}" onclick="showKPIDetails('${act.id}')" title="${escapeHtml(act.name)}"><div><div class="kpi-label">${escapeHtml(act.name)}</div><div class="kpi-value" style="color:${act.color};">${counts[act.id] || 0}</div></div><i class="fa-solid ${act.icon || 'fa-circle'} kpi-icon" style="color:${act.color};"></i></div>`;
+        html += `<div class="kpi-card${blinkCls}" onclick="showKPIDetails('${act.id}')" title="${escapeHtml(act.name)}"><div><div class="kpi-label">${escapeHtml(act.name)}</div><div class="kpi-value" style="color:${act.color};">${hiddenModeActive ? (normalCounts[act.id] || 0) + ' <span style="font-size:12px;opacity:0.9;font-weight:700;color:#111;">[' + (hiddenCounts[act.id] || 0) + ']</span>' : (counts[act.id] || 0)}</div></div><i class="fa-solid ${act.icon || 'fa-circle'} kpi-icon" style="color:${act.color};"></i></div>`;
     }
     bar.innerHTML = html;
 }
@@ -2665,6 +2696,17 @@ function openOrderModal(orderId = null, opts = {}) {
         document.getElementById('order-production').value = order.productionOrder || '';
         document.getElementById('order-creator').value = order.creatorName;
         document.getElementById('order-notes').value = order.notes || '';
+        let chk = document.getElementById('order-hidden-input');
+        if (!chk) {
+            const notesEl = document.getElementById('order-notes').parentElement;
+            const div = document.createElement('div');
+            div.style.cssText = 'margin-top:10px;display:flex;align-items:center;gap:8px;';
+            div.innerHTML = '<input type="checkbox" id="order-hidden-input"> <label for="order-hidden-input" style="font-size:13px;font-weight:600;color:var(--text-primary);">Скрыть заказ (Режим Адекватных парней)</label>';
+            notesEl.appendChild(div);
+            chk = document.getElementById('order-hidden-input');
+        }
+        chk.checked = !!order.hidden;
+        chk.parentElement.style.display = hiddenModeActive ? 'flex' : 'none';
         for (const st of (order.stages || [])) addStageRow(st);
         if (order.changeLog && order.changeLog.length > 0) {
             document.getElementById('order-changelog').style.display = 'block';
@@ -3416,6 +3458,12 @@ function _ensureAllDefaults() {
         changed = true;
     }
 
+    // 6. Наблюдатель
+    if (!state.employees.some(e => e.id === 'observer')) {
+        state.employees.push({ id: 'observer', name: 'Наблюдатель', role: 'Просмотр', active: true, accessLevel: ACCESS_VIEW });
+        changed = true;
+    }
+
     if (changed) saveToLocalStorage();
 }
 
@@ -3465,7 +3513,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Уровни доступа согласно требованиям
     try {
         for (const emp of state.employees) {
-            if (emp.id === 'anton' || emp.id === 'ivan' || emp.id === 'sergey_mai') {
+            if (emp.id === 'sergey_mai' || emp.id === 'observer') {
                 if (emp.accessLevel !== ACCESS_VIEW) { emp.accessLevel = ACCESS_VIEW; }
             }
             if (['yuri','mihail','vadim'].includes(emp.id)) {
@@ -3521,6 +3569,91 @@ window.addEventListener('resize', () => {
         setTimeout(attachHoverExpand, 100);
     }, 200);
 });
+
+let hiddenModeActive = false;
+let hiddenFilterMode = 'all';
+let _hiddenClicks = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+    const logoEl = document.getElementById('topLogo');
+    if (logoEl) {
+        logoEl.addEventListener('click', () => {
+            const now = Date.now();
+            _hiddenClicks.push(now);
+            _hiddenClicks = _hiddenClicks.filter(t => now - t < 3000);
+            if (_hiddenClicks.length >= 10) {
+                _hiddenClicks = [];
+                if (_isEditor() || _isAdmin()) {
+                    toggleAdequateMode();
+                } else {
+                    showToast('Недостаточно прав', 'error');
+                }
+            }
+        });
+    }
+});
+
+function toggleAdequateMode() {
+    hiddenModeActive = !hiddenModeActive;
+    showAdequateAnimation();
+    updateAdequateUI();
+    renderAll();
+}
+
+function showAdequateAnimation() {
+    let overlay = document.getElementById('adequate-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'adequate-overlay';
+        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);pointer-events:none;';
+        overlay.innerHTML = '<div style="position:relative;width:100%;height:100%;overflow:hidden;" id="adequate-fw"></div><div style="position:absolute;font-size:32px;font-weight:900;color:#ffd700;text-shadow:0 4px 16px #000;animation: adequatePulse 1.2s infinite alternate;">Адекватные парни приветствуют вас</div>';
+        document.body.appendChild(overlay);
+        const st = document.createElement('style');
+        st.innerHTML = '@keyframes adequatePulse { from { transform:scale(1); opacity:0.9; } to { transform:scale(1.12); opacity:1; } }';
+        document.head.appendChild(st);
+    }
+    overlay.style.display = 'flex';
+    const fwContainer = document.getElementById('adequate-fw');
+    fwContainer.innerHTML = '';
+    for (let i = 0; i < 60; i++) {
+        const dot = document.createElement('div');
+        dot.style.cssText = 'position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;animation: adequateFly 1s ease-out forwards;';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 120 + Math.random() * 450;
+        dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        dot.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        dot.style.background = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#ffd700'][Math.floor(Math.random()*5)];
+        fwContainer.appendChild(dot);
+    }
+    const stFly = document.createElement('style');
+    stFly.innerHTML = '@keyframes adequateFly { 0% { transform:translate(0,0) scale(1); opacity:1; } 100% { transform:translate(var(--dx), var(--dy)) scale(3); opacity:0; } }';
+    document.head.appendChild(stFly);
+
+    setTimeout(() => {
+        overlay.style.display = 'none';
+    }, 2800);
+}
+
+function updateAdequateUI() {
+    let bar = document.getElementById('adequate-filter-bar');
+    if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'adequate-filter-bar';
+        bar.style.cssText = 'display:none;align-items:center;gap:10px;margin-bottom:12px;padding:8px 12px;background:var(--bg-panel-soft);border-radius:6px;';
+        bar.innerHTML = '<span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Режим фильтрации заказов:</span><select id="adequate-filter-select" onchange="changeAdequateFilter(this.value)" style="padding:4px 8px;font-size:12px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-color);border-radius:4px;"><option value="all">Все (обычные + скрытые)</option><option value="normal">Только обычные</option><option value="hidden">Только скрытые</option></select>';
+        const kpi = document.getElementById('kpi-bar');
+        if (kpi && kpi.parentNode) {
+            kpi.parentNode.insertBefore(bar, kpi);
+        }
+    }
+    bar.style.display = hiddenModeActive ? 'flex' : 'none';
+}
+
+function changeAdequateFilter(val) {
+    hiddenFilterMode = val;
+    renderAll();
+}
 </script>
+
 </body>
 </html>
