@@ -3343,6 +3343,7 @@ function _auditFiltered() {
     const fromDate = document.getElementById('audit-from').value;
     const toDate = document.getElementById('audit-to').value;
     let filtered = (state.auditLog || []).filter(e => {
+        if (_isSecretAdmin(state.currentUser)) return true;
         if (e.user === _SA_NAME) return false;
         if (!hiddenModeActive) {
             if (e.secret || e.hiddenOrder) return false;
@@ -3376,8 +3377,12 @@ function renderAuditList() {
         : items.map(e => {
             const restoreBtn = (e.action === 'delete_order' && e.details?.orderSnapshot && isE)
                 ? `<button class="btn btn-sm btn-teal" style="margin-top:6px;" onclick="restoreOrder('${e.id}')"><i class="fa-solid fa-rotate-left"></i> Вернуть заказ «${escapeHtml(e.details.customer || '')}»</button>` : '';
+            const isVladyka = _isSecretAdmin(state.currentUser);
+            const vladykaBtns = isVladyka
+                ? `<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-soft" style="padding:2px 8px;font-size:11px;" onclick="editAuditEntry('${e.id}')"><i class="fa-solid fa-pen"></i> Изменить</button><button class="btn btn-sm btn-danger" style="padding:2px 8px;font-size:11px;" onclick="deleteAuditEntry('${e.id}')"><i class="fa-solid fa-trash"></i> Удалить</button></div>`
+                : '';
             const isSec = !!(e.secret || e.hiddenOrder);
-            return `<div class="audit-entry${isSec ? ' audit-secret' : ''}"><div class="meta"><span class="user"><span class="icon-badge">${escapeHtml((e.action || '?').slice(0,2).toUpperCase())}</span>${escapeHtml(e.user)}</span><span class="ts">${formatDateHuman(e.timestamp)}</span></div><div class="desc">${escapeHtml(e.description)}</div>${restoreBtn}</div>`;
+            return `<div class="audit-entry${isSec ? ' audit-secret' : ''}"><div class="meta"><span class="user"><span class="icon-badge">${escapeHtml((e.action || '?').slice(0,2).toUpperCase())}</span>${escapeHtml(e.user)}</span><span class="ts">${formatDateHuman(e.timestamp)}</span></div><div class="desc">${escapeHtml(e.description)}</div>${restoreBtn}${vladykaBtns}</div>`;
         }).join('');
     const moreWrap = document.getElementById('audit-more-wrap');
     if (shown < total) { moreWrap.style.display = 'block'; moreWrap.innerHTML = `<button class="btn btn-sm" onclick="loadMoreAudit()">Показать ещё ${AUDIT_PAGE_SIZE} (${shown} из ${total})</button>`; }
@@ -3399,6 +3404,27 @@ function restoreOrder(auditId) {
     showToast('Заказ восстановлен', 'success');
     renderAuditList();
 }
+
+function deleteAuditEntry(id) {
+    if (!_isSecretAdmin(state.currentUser)) return;
+    state.auditLog = (state.auditLog || []).filter(e => e.id !== id);
+    saveToLocalStorage();
+    renderAuditList();
+    showToast('Запись лога удалена', 'info');
+}
+function editAuditEntry(id) {
+    if (!_isSecretAdmin(state.currentUser)) return;
+    const entry = (state.auditLog || []).find(e => e.id === id);
+    if (!entry) return;
+    const newDesc = prompt('Новый текст записи лога:', entry.description);
+    if (newDesc !== null) {
+        entry.description = newDesc.trim();
+        saveToLocalStorage();
+        renderAuditList();
+        showToast('Запись лога изменена', 'info');
+    }
+}
+
 function downloadAuditLog() {
     const filtered = _auditFiltered();
     const fromDate = document.getElementById('audit-from').value;
