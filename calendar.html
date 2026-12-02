@@ -490,13 +490,30 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 <!-- СТАРТОВОЕ МЕНЮ -->
 <div class="modal-overlay" id="modal-start">
     <div class="modal" style="max-width:520px;">
-        <h2><i class="fa-solid fa-folder-open" style="color:var(--accent-blue);margin-right:8px;"></i>С чего начнём?</h2>
-        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">Выберите стартовый вариант. Данные в текущем кэше будут заменены.</p>
+        <h2><i class="fa-solid fa-cloud-arrow-down" style="color:var(--yandex-red);margin-right:8px;"></i>Загрузка данных</h2>
+        <p id="start-modal-subtitle" style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">
+            Автоматическая загрузка актуальных данных с Яндекс.Диска через <strong id="start-countdown-num" style="color:var(--yandex-red);font-family:'JetBrains Mono',monospace;">2</strong> сек...
+        </p>
         <div style="display:flex;flex-direction:column;gap:10px;">
-            <button class="start-option" onclick="startWithEmpty()"><i class="fa-regular fa-file icon teal"></i><div><div class="title">Открыть чистый календарь</div><div class="desc">Пустой план без заказов. Справочники по умолчанию.</div></div></button>
-            <button class="start-option" onclick="startWithDemo()"><i class="fa-solid fa-wand-magic-sparkles icon amber"></i><div><div class="title">Открыть демо-календарь</div><div class="desc">Примеры заказов на ближайшие месяцы для ознакомления.</div></div></button>
-            <button class="start-option" onclick="startWithJson()"><i class="fa-solid fa-cloud-arrow-down icon"></i><div><div class="title">Загрузить JSON файл обмена</div><div class="desc">Актуальные данные от команды из файла обмена.</div></div></button>
-            <button class="start-option" onclick="closeModal('modal-start'); loadFromYandexDisk();"><i class="fa-solid fa-cloud-arrow-down icon" style="color:var(--yandex-red);"></i><div><div class="title">Скачать актуальные данные с Яндекс.Диска</div><div class="desc">Прямая загрузка <code>proizvodstvo.json</code> из общей папки команды.</div></div></button>
+            <button class="start-option" id="btn-start-yandex" onclick="startWithYandexDisk()" style="border-color:var(--yandex-red);background:#fff5f2;">
+                <i class="fa-solid fa-cloud-arrow-down icon" style="color:var(--yandex-red);"></i>
+                <div style="flex:1;">
+                    <div class="title" style="color:var(--yandex-red);">Скачать актуальные данные с Яндекс.Диска <span id="start-btn-timer">(2 сек.)</span></div>
+                    <div class="desc">Прямая загрузка <code>proizvodstvo.json</code> из общей папки команды.</div>
+                </div>
+            </button>
+
+            <div id="start-more-toggle-wrap" style="text-align:center;margin-top:4px;">
+                <button type="button" class="btn btn-sm" onclick="expandStartOptions()" style="color:var(--text-secondary);">
+                    <i class="fa-solid fa-chevron-down"></i> Показать ещё варианты загрузки
+                </button>
+            </div>
+
+            <div id="start-extra-options" style="display:none;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:10px;margin-top:2px;">
+                <button class="start-option" onclick="startWithEmpty()"><i class="fa-regular fa-file icon teal"></i><div><div class="title">Открыть чистый календарь</div><div class="desc">Пустой план без заказов. Справочники по умолчанию.</div></div></button>
+                <button class="start-option" onclick="startWithDemo()"><i class="fa-solid fa-wand-magic-sparkles icon amber"></i><div><div class="title">Открыть демо-календарь</div><div class="desc">Примеры заказов на ближайшие месяцы для ознакомления.</div></div></button>
+                <button class="start-option" onclick="startWithJson()"><i class="fa-solid fa-file-import icon"></i><div><div class="title">Загрузить JSON файл обмена</div><div class="desc">Актуальные данные от команды из локального файла или по ссылке.</div></div></button>
+            </div>
         </div>
     </div>
 </div>
@@ -1700,8 +1717,8 @@ async function _fetchRemoteContent() {
     }
     throw firstError || new Error('Не удалось скачать файл с Яндекс.Диска');
 }
-async function loadFromYandexDisk() {
-    if (state.dirty) { if (!confirm('Есть несохранённые изменения. Заменить их данными с Диска?')) return; }
+async function loadFromYandexDisk(skipDirtyConfirm = false) {
+    if (state.dirty && !skipDirtyConfirm) { if (!confirm('Есть несохранённые изменения. Заменить их данными с Диска?')) return; }
     showToast('Получение данных с Яндекс.Диска...', 'info');
     updateRemoteCheckButtonText(true);
     try {
@@ -2250,11 +2267,69 @@ function applyAccessUI() {
 /* ============================================================
    СТАРТ
    ============================================================ */
+let _startAutoTimer = null;
+let _startSecondsLeft = 2;
+
+function _clearStartAutoTimer() {
+    if (_startAutoTimer) {
+        clearInterval(_startAutoTimer);
+        _startAutoTimer = null;
+    }
+}
+
 function showStartMenu() {
+    _clearStartAutoTimer();
+    _startSecondsLeft = 2;
+
+    const extraEl = document.getElementById('start-extra-options');
+    const toggleWrap = document.getElementById('start-more-toggle-wrap');
+    const subEl = document.getElementById('start-modal-subtitle');
+    const btnTimerEl = document.getElementById('start-btn-timer');
+
+    if (extraEl) extraEl.style.display = 'none';
+    if (toggleWrap) toggleWrap.style.display = 'block';
+    if (subEl) {
+        subEl.innerHTML = 'Автоматическая загрузка актуальных данных с Яндекс.Диска через <strong id="start-countdown-num" style="color:var(--yandex-red);font-family:\'JetBrains Mono\',monospace;">2</strong> сек...';
+    }
+    if (btnTimerEl) btnTimerEl.textContent = '(2 сек.)';
+
     document.getElementById('modal-start').classList.add('open');
     applyAccessUI();
     _armWelcomeOnStartClose();
+
+    _startAutoTimer = setInterval(() => {
+        _startSecondsLeft--;
+        if (_startSecondsLeft <= 0) {
+            _clearStartAutoTimer();
+            startWithYandexDisk();
+        } else {
+            const numEl = document.getElementById('start-countdown-num');
+            const bTimer = document.getElementById('start-btn-timer');
+            if (numEl) numEl.textContent = String(_startSecondsLeft);
+            if (bTimer) bTimer.textContent = `(${_startSecondsLeft} сек.)`;
+        }
+    }, 1000);
 }
+
+function expandStartOptions() {
+    _clearStartAutoTimer();
+    const extraEl = document.getElementById('start-extra-options');
+    const toggleWrap = document.getElementById('start-more-toggle-wrap');
+    const subEl = document.getElementById('start-modal-subtitle');
+    const btnTimerEl = document.getElementById('start-btn-timer');
+
+    if (extraEl) extraEl.style.display = 'flex';
+    if (toggleWrap) toggleWrap.style.display = 'none';
+    if (subEl) subEl.textContent = 'Автозагрузка остановлена. Выберите подходящий вариант открытия календаря:';
+    if (btnTimerEl) btnTimerEl.textContent = '';
+}
+
+function startWithYandexDisk() {
+    _clearStartAutoTimer();
+    closeModal('modal-start');
+    loadFromYandexDisk();
+}
+
 let _welcomeArmed = false;
 function _armWelcomeOnStartClose() {
     if (_welcomeArmed) return;
@@ -2266,6 +2341,7 @@ function _armWelcomeOnStartClose() {
     }, 300);
 }
 function startWithEmpty() {
+    _clearStartAutoTimer();
     if (!_isEditor()) { showToast('Только просмотр', 'error'); return; }
     state.orders = [];
     try { localStorage.setItem(EMPTY_FLAG_KEY, '1'); } catch (e) {}
@@ -2274,6 +2350,7 @@ function startWithEmpty() {
     showToast('Открыт чистый календарь', 'info');
 }
 function startWithDemo() {
+    _clearStartAutoTimer();
     if (!_isEditor()) { showToast('Только просмотр', 'error'); return; }
     state.orders = generateDemoOrders();
     try { localStorage.removeItem(EMPTY_FLAG_KEY); } catch (e) {}
@@ -2281,7 +2358,11 @@ function startWithDemo() {
     addAuditLog('load_demo', 'Загружен демо-календарь');
     showToast('Демо-календарь загружен', 'info');
 }
-function startWithJson() { closeModal('modal-start'); openSyncModal(); }
+function startWithJson() {
+    _clearStartAutoTimer();
+    closeModal('modal-start');
+    openSyncModal();
+}
 function showWelcomeLogPrompt() {
     const name = state.currentUser ? state.currentUser.name : 'Пользователь';
     document.getElementById('welcome-log-text').textContent = name + ', предлагаю ознакомиться с последними изменениями в календаре (последние 100 действий).';
@@ -3571,6 +3652,7 @@ function downloadAuditLog() {
    ============================================================ */
 function toggleAccordion(id) { document.getElementById(id).classList.toggle('open'); }
 function closeModal(id) {
+    if (id === 'modal-start' && typeof _clearStartAutoTimer === 'function') _clearStartAutoTimer();
     document.getElementById(id).classList.remove('open');
     if (id === 'modal-password') _pendingLoginUser = null;
     if (id === 'modal-comment') { _reasonCb = null; }
