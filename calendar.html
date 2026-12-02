@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>3D-Print Календарь Аврора — v18.2 [281126180000]</title>
+<title>3D-Print Календарь Аврора — v18.3 [021226124200]</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,12 +59,12 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: v
 .file-info-banner { display: none; background: #eff6ff; border-bottom: 1px solid #bfdbfe; padding: 7px 16px; font-size: 11px; color: #1d4ed8; font-weight: 600; align-items: center; gap: 8px; }
 .file-info-banner.visible { display: flex; }
 
-.kpi-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; padding: 10px 16px; background: var(--bg-panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-.kpi-card { background: var(--bg-panel-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 7px 11px; cursor: pointer; transition: all .15s; display: flex; align-items: center; justify-content: space-between; }
+.kpi-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 6px; padding: 7px 14px; background: var(--bg-panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.kpi-card { background: var(--bg-panel-soft); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; cursor: pointer; transition: all .15s; display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
 .kpi-card:hover { border-color: var(--accent-blue); box-shadow: var(--shadow-md); transform: translateY(-1px); }
-.kpi-card .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
-.kpi-card .kpi-value { font-size: 19px; font-weight: 800; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; line-height: 1.2; }
-.kpi-card .kpi-icon { font-size: 15px; opacity: .7; }
+.kpi-card .kpi-label { font-size: 9px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; }
+.kpi-card .kpi-value { font-size: 17px; font-weight: 800; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; line-height: 1.15; }
+.kpi-card .kpi-icon { font-size: 13px; opacity: .7; flex-shrink: 0; }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; background: var(--bg-panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .toolbar-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -79,11 +79,11 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: v
 .search-box i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 11px; }
 select.filter-select { padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 11px; font-family: inherit; background: var(--bg-panel-soft); color: var(--text-secondary); max-width: 150px; }
 
-.legend-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 16px; background: var(--bg-panel-soft); border-bottom: 1px solid var(--border); font-size: 10px; flex-shrink: 0; }
-.legend-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all .15s; font-size: 10px; }
+.legend-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; padding: 5px 12px; background: var(--bg-panel-soft); border-bottom: 1px solid var(--border); font-size: 9.5px; flex-shrink: 0; overflow-x: auto; scrollbar-width: thin; }
+.legend-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all .15s; font-size: 9.5px; white-space: nowrap; flex-shrink: 0; }
 .legend-chip:hover { opacity: .8; }
 .legend-chip.active-filter { border-color: var(--text-primary); box-shadow: 0 0 0 2px rgba(15,23,42,.15); }
-.legend-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; font-weight: 700; cursor: pointer; border: 1px solid var(--accent-blue); background: var(--accent-blue-soft); color: var(--accent-blue); transition: all .15s; font-size: 10px; font-family: inherit; }
+.legend-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 5px; font-weight: 700; cursor: pointer; border: 1px solid var(--accent-blue); background: var(--accent-blue-soft); color: var(--accent-blue); transition: all .15s; font-size: 9.5px; font-family: inherit; white-space: nowrap; flex-shrink: 0; }
 .legend-toggle:hover { background: #bfdbfe; }
 .legend-toggle.request-mode { background: var(--accent-amber); border-color: var(--accent-amber); color: #fff; }
 
@@ -164,6 +164,23 @@ select.filter-select { padding: 6px 8px; border: 1px solid var(--border); border
 .kpi-card.kpi-new-order-blink { animation: newOrderCardBlink 0.9s infinite ease-in-out; }
 .kpi-card.kpi-new-order-blink .kpi-icon { animation: newOrderIconBlink 0.9s infinite ease-in-out; opacity: 1 !important; }
 .legend-chip.legend-new-order-blink { animation: newOrderCardBlink 0.9s infinite ease-in-out; font-weight: 800; }
+
+@keyframes plannedOrderBlink {
+    0%, 100% { background-color: #ff5f00 !important; border-color: #9a3412 !important; box-shadow: 0 0 0 2px rgba(255,95,0,.75), 0 0 14px rgba(255,107,0,.95); filter: brightness(1.05); }
+    50% { background-color: #ff7b00 !important; border-color: #fef08a !important; box-shadow: 0 0 0 3px rgba(254,240,138,.9), 0 0 22px rgba(255,115,0,1); filter: brightness(1.25); }
+}
+@keyframes plannedOrderCardBlink {
+    0%, 100% { background: #fff7ed; border-color: #ff5f00; box-shadow: 0 0 0 2px rgba(255,95,0,.35), 0 0 12px rgba(255,95,0,.45); }
+    50% { background: #ffedd5; border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234,88,12,.7), 0 0 20px rgba(255,95,0,.85); }
+}
+@keyframes plannedOrderIconBlink {
+    0%, 100% { opacity: 1; transform: scale(1); color: #ff5f00; }
+    50% { opacity: 0.35; transform: scale(1.28); color: #ff7b00; }
+}
+.fc .fc-event.fc-event-planned-order-blink { animation: plannedOrderBlink 0.9s infinite ease-in-out !important; z-index: 15 !important; font-weight: 800; }
+.kpi-card.kpi-planned-order-blink { animation: plannedOrderCardBlink 0.9s infinite ease-in-out; }
+.kpi-card.kpi-planned-order-blink .kpi-icon { animation: plannedOrderIconBlink 0.9s infinite ease-in-out; opacity: 1 !important; }
+.legend-chip.legend-planned-order-blink { animation: plannedOrderCardBlink 0.9s infinite ease-in-out; font-weight: 800; }
 
 #modal-urgent-alert { align-items: center; justify-content: center; z-index: 8000; background: rgba(15,23,42,.65); }
 #modal-urgent-alert .modal { max-width: 520px; border: 3px solid #dc2626; background: #fff5f5; box-shadow: 0 24px 64px rgba(220,38,38,.35); text-align: center; padding: 26px 24px; }
@@ -288,7 +305,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
         <img id="topLogoAT" class="top-logo" alt="Аврора Карбон" title="Аврора Карбон Технолоджи">
     </div>
     <div class="app-title-wrap">
-        <div class="app-title">3D-Print Календарь Аврора <span style="font-size:10px;color:var(--text-muted);font-weight:600;">v18.2</span></div>
+        <div class="app-title">3D-Print Календарь Аврора <span style="font-size:10px;color:var(--text-muted);font-weight:600;">v18.3</span></div>
         <div class="app-subtitle">Планирование запусков, постобработки и отгрузок</div>
     </div>
 
@@ -298,13 +315,14 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 
     <button class="btn" onclick="openSyncModal()"><i class="fa-solid fa-cloud-arrow-down" style="color:var(--accent-teal);"></i> Файл обмена</button>
     <button class="btn btn-teal" id="btn-save-json" onclick="saveExchangeFile()"><i class="fa-solid fa-floppy-disk"></i> Сохранить JSON</button>
-    <button class="btn btn-yandex" id="btn-yandex-load" onclick="loadFromYandexDisk()" title="Нажмите, чтобы скачать актуальную версию с Яндекс.Диска сейчас"><i class="fa-solid fa-cloud-arrow-down"></i> <span id="btn-yandex-load-text">До очередного обновления осталось 10 сек.</span></button>
     <button class="btn btn-yandex-up editor-only" id="btn-yandex-save" onclick="saveToYandexDisk()" title="Нажмите, чтобы выгрузить изменения на Яндекс.Диск сейчас"><i class="fa-solid fa-cloud-arrow-up"></i> <span id="btn-yandex-save-text">На Диск</span></button>
     <button class="btn" onclick="openTokenModal()" title="Настройки Яндекс.Диска"><i class="fa-solid fa-gear" style="color:var(--accent-amber);"></i></button>
 
     <button class="btn" onclick="openDirectoriesModal()"><i class="fa-solid fa-sliders" style="color:var(--accent-amber);"></i> Справочники</button>
     <button class="btn btn-primary editor-only" id="btn-new-order" onclick="openOrderModal()"><i class="fa-solid fa-plus"></i> Новый заказ</button>
     <button class="btn editor-only" id="btn-maint" onclick="openMaintenanceModal()" style="border-color:#9333ea;color:#9333ea;"><i class="fa-solid fa-screwdriver-wrench"></i> Профилактика</button>
+    <button class="btn editor-only" id="btn-other" onclick="openOtherModal()" style="border-color:#eab308;color:#a16207;background:#fefce8;"><i class="fa-solid fa-note-sticky"></i> Иное</button>
+    <button class="btn btn-yandex" id="btn-yandex-load" onclick="loadFromYandexDisk()" title="Нажмите, чтобы скачать актуальную версию с Яндекс.Диска сейчас"><i class="fa-solid fa-cloud-arrow-down"></i> <span id="btn-yandex-load-text">До очередного обновления осталось 10 сек.</span></button>
 </header>
 
 <div class="file-info-banner" id="file-info-banner">
@@ -342,7 +360,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
         <div class="accordion-header" onclick="toggleAccordion('acc-faq')"><span><i class="fa-solid fa-circle-question" style="color:var(--accent-blue);margin-right:6px;"></i> Как пользоваться календарём (FAQ)</span><i class="fa-solid fa-chevron-down arrow"></i></div>
         <div class="accordion-body">
             <ul>
-                <li><strong>Вход по паролю:</strong> пароль по умолчанию — <code>123</code>.</li>
+                <li><strong>Вход по паролю:</strong> выберите пользователя из списка и введите свой пароль.</li>
                 <li><strong>Смена пароля:</strong> кнопка «Пароль» рядом с именем пользователя.</li>
                 <li><strong>Группировка заказа:</strong> наведите мышь на любой этап — все этапы того же заказа подсветятся контуром.</li>
                 <li><strong>Уровни доступа:</strong> «только просмотр» (Антон, Иван, Сергей МАИ); «просмотр, изменение и создание» (Юрий, Михаил, Вадим).</li>
@@ -354,7 +372,9 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
                 <li><strong>Автообновление и автосохранение:</strong> в настройках Яндекс.Диска (⚙️) можно выбрать частоту проверки новых версий (каждые 10 сек. или раз в минуту) и режим автовыгрузки на Диск (каждые 10 сек. с обратным отсчётом, раз в минуту, сразу после изменений или выкл.). Обе кнопки в шапке показывают динамический обратный отсчёт.</li>
                 <li><strong>Цвета этапов:</strong> в «Справочниках → Виды этапов» можно менять цвет любого этапа (через меню ⋯ или кликом по цветному кружку).</li>
                 <li><strong>Статусы этапов:</strong> у каждого этапа в форме заказа есть зелёная галочка «Выполнено» — завершённые этапы окрашиваются в серый цвет со статусом «Выполнен». При завершении «Упаковка товара» появляется напоминание об оформлении документов на списание.</li>
-                <li><strong>Этап «НОВЫЙ ЗАКАЗ»:</strong> активные этапы «НОВЫЙ ЗАКАЗ» мигают ярким красным цветом в календаре и на панели KPI; при появлении нового заказа после обновления выводится уведомление по центру экрана.</li>
+                <li><strong>Этап «Новый размещенный в 1С заказ»:</strong> активные этапы мигают ярким красным цветом в календаре и на панели KPI; при появлении нового заказа после обновления выводится уведомление по центру экрана.</li>
+                <li><strong>Этап «Планируемый заказ»:</strong> активные этапы выделяются и мигают ярким кислотно-оранжевым цветом в календаре и на панели KPI; при появлении такого этапа выводится центральное уведомление.</li>
+                <li><strong>Активность «Иное»:</strong> кнопка жёлтого цвета в шапке — для произвольных задач без обязательного указания клиента и номера заявки (по аналогии с «Профилактикой»).</li>
                 <li><strong>Синхронизация:</strong> кнопка «На Диск» — <b style="color:#16a34a;">зелёная</b>, если ваша версия совпадает с Диском, <b style="color:#dc2626;">красная</b>, если есть несинхронизированные изменения.</li>
             </ul>
         </div>
@@ -363,14 +383,23 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
     <div class="accordion" id="acc-history">
         <div class="accordion-header" onclick="toggleAccordion('acc-history')"><span><i class="fa-solid fa-code-branch" style="color:var(--accent-teal);margin-right:6px;"></i> История версий и информация</span><i class="fa-solid fa-chevron-down arrow"></i></div>
         <div class="accordion-body">
-            <div style="display:flex;flex-wrap:wrap;gap:10px 24px;margin-bottom:10px;font-weight:600;color:var(--text-primary);">
-                <span>Версия: <strong>v18.2</strong></span>
-                <span>Штамп: <strong>281126180000</strong></span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-bottom:10px;font-weight:600;color:var(--text-primary);">
+                <span>Версия: <strong>v18.3</strong></span>
+                <span>Штамп: <strong>021226124200</strong></span>
                 <span>Формат: <strong>JSON MES-3D v18</strong></span>
                 <span>Автор: <strong>Фомин Антон</strong></span>
-                <span>Связь: <a href="/cdn-cgi/l/email-protection#f293dc949d9f9b9cb29384809d8093dfc196dc8087" style="color:var(--accent-blue);"><span class="__cf_email__" data-cfemail="e485ca828b898d8aa48592968b9685c9d780ca9691">[email&#160;protected]</span></a></span>
+                <span>Связь: <span id="author-email-spoiler"><button type="button" class="btn btn-sm btn-soft" onclick="revealAuthorEmail()" style="padding:2px 8px;font-size:11px;"><i class="fa-solid fa-envelope"></i> Показать e-mail</button></span></span>
             </div>
             <div style="border-top:1px solid var(--border);padding-top:8px;">
+                <strong style="color:var(--text-primary);">[v18.3 — 021226124200]</strong>
+                <ul style="margin-top:4px;margin-bottom:8px;">
+                    <li><b>Изменено:</b> этап «НОВЫЙ ЗАКАЗ» переименован в «Новый размещенный в 1С заказ».</li>
+                    <li><b>Новое:</b> добавлен этап «Планируемый заказ» с ярким кислотно-оранжевым цветом и мигающей индикацией при появлении в системе.</li>
+                    <li><b>Новое:</b> добавлена активность «Иное» жёлтого цвета с отдельной кнопкой в шапке (без обязательного указания клиента и заявки, по аналогии с «Профилактикой»).</li>
+                    <li><b>Улучшено:</b> панель иконок и наименований активностей компактно размещена в одну строку без увеличения высоты страницы.</li>
+                    <li><b>Улучшено:</b> кнопка таймера обновления с Диска перенесена в самый конец панели кнопок в шапке, чтобы при проверке обновлений соседние кнопки не сдвигались.</li>
+                    <li><b>Исправлено:</b> убрана подсказка пароля по умолчанию на экране входа; e-mail автора защищён спойлером от спам-ботов.</li>
+                </ul>
                 <strong style="color:var(--text-primary);">[v18.2 — 281126180000]</strong>
                 <ul style="margin-top:4px;margin-bottom:8px;">
                     <li><b>Обновлено:</b> оптимизация интерфейса планирования и фильтрации.</li>
@@ -477,7 +506,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
     <div class="modal" style="max-width:460px;">
         <button class="close-btn" onclick="closeModal('modal-user-select')">&times;</button>
         <h2><i id="u-hint-icon" class="fa-solid fa-user-circle" style="color:var(--accent-blue);margin-right:8px;"></i>Кто вы?</h2>
-        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Выберите себя из списка. Пароль по умолчанию: <code>123</code>.</p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">Выберите себя из списка.</p>
         <div id="user-select-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;"></div>
         <div style="border-top:1px solid var(--border);padding-top:12px;" class="editor-only">
             <label class="field" style="margin-bottom:6px;"><span>Создать нового пользователя</span></label>
@@ -726,12 +755,20 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 
 <div id="toast-container"></div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
+function revealAuthorEmail() {
+    const el = document.getElementById('author-email-spoiler');
+    if (!el) return;
+    const u = ['a', 'fomin'].join('.');
+    const d = ['avrora-3d', 'ru'].join('.');
+    const addr = u + '@' + d;
+    el.innerHTML = '<a href="mailto:' + addr + '" style="color:var(--accent-blue);font-family:\'JetBrains Mono\',monospace;">' + addr + '</a>';
+}
 /* ============================================================
    КОНСТАНТЫ
    ============================================================ */
-const APP_VERSION = 'v18.2';
-const APP_CODE = '281126180000';
+const APP_VERSION = 'v18.3';
+const APP_CODE = '021226124200';
 const DEFAULT_PRINT_TYPE = 'SLS';
 const DEFAULT_PRINTER_NAME = 'P360 TPM3D';
 const DEFAULT_MATERIAL_NAME = 'PA12 GF30';
@@ -772,6 +809,8 @@ const ACTIVITY_COLOR_PRESETS = [
     { hex: '#14b8a6', name: 'Морская волна' },
     { hex: '#ef4444', name: 'Алый' },
     { hex: '#84cc16', name: 'Лайм' },
+    { hex: '#eab308', name: 'Жёлтый' },
+    { hex: '#ff5f00', name: 'Кислотно-оранжевый' },
 ];
 
 const ACCESS_VIEW  = 'view';
@@ -920,17 +959,19 @@ const DEFAULT_EMPLOYEES = [
     { id: 'observer',   name: 'Наблюдатель', role: 'Гость (только просмотр)', active: true, accessLevel: ACCESS_VIEW },
 ];
 const DEFAULT_ACTIVITIES = [
-    { id: 'new_order',          name: 'НОВЫЙ ЗАКАЗ',              shortName: 'НОВЫЙ ЗАКАЗ',     color: '#ef4444', icon: 'fa-circle-exclamation',  category: 'alert' },
-    { id: 'print_start',        name: 'Запуск печати',            shortName: 'Печать',          color: '#2563eb', icon: 'fa-print',               category: 'equipment' },
-    { id: 'unpack',             name: 'Распаковка принтера',      shortName: 'Распаковка',      color: '#0d9488', icon: 'fa-box-open',            category: 'manual' },
-    { id: 'sandblast',          name: 'Пескоструйная обработка',  shortName: 'Пескоструй',      color: '#d97706', icon: 'fa-spray-can-sparkles',  category: 'manual' },
-    { id: 'submit_to_paint',    name: 'Передать в окрашивание',   shortName: 'В окрашивание',   color: '#0891b2', icon: 'fa-arrow-right',         category: 'manual' },
-    { id: 'painting',           name: 'Окрашивание',              shortName: 'Окрашивание',     color: '#7c3aed', icon: 'fa-paint-roller',        category: 'manual' },
-    { id: 'take_from_paint',    name: 'Забрать из окрашивания',   shortName: 'Из окрашивания',  color: '#0e7490', icon: 'fa-arrow-left',          category: 'manual' },
-    { id: 'packing',            name: 'Упаковка товара',          shortName: 'Упаковка',        color: '#16a34a', icon: 'fa-boxes-packing',       category: 'manual' },
-    { id: 'delivery_to_office', name: 'ДОСТАВКА ДО ОФИСА',        shortName: 'Доставка в офис', color: '#ec4899', icon: 'fa-car',                 category: 'manual' },
-    { id: 'shipping',           name: 'Отгрузка товара',          shortName: 'Отгрузка',        color: '#e11d48', icon: 'fa-truck-fast',          category: 'deadline' },
-    { id: 'maintenance',        name: 'Профилактика принтера',    shortName: 'Профилактика',    color: '#9333ea', icon: 'fa-screwdriver-wrench',  category: 'maintenance' },
+    { id: 'planned_order',      name: 'Планируемый заказ',            shortName: 'Планируемый',     color: '#ff5f00', icon: 'fa-hourglass-half',      category: 'alert' },
+    { id: 'new_order',          name: 'Новый размещенный в 1С заказ', shortName: 'В 1С заказ',      color: '#ef4444', icon: 'fa-circle-exclamation',  category: 'alert' },
+    { id: 'print_start',        name: 'Запуск печати',                shortName: 'Печать',          color: '#2563eb', icon: 'fa-print',               category: 'equipment' },
+    { id: 'unpack',             name: 'Распаковка принтера',          shortName: 'Распаковка',      color: '#0d9488', icon: 'fa-box-open',            category: 'manual' },
+    { id: 'sandblast',          name: 'Пескоструйная обработка',      shortName: 'Пескоструй',      color: '#d97706', icon: 'fa-spray-can-sparkles',  category: 'manual' },
+    { id: 'submit_to_paint',    name: 'Передать в окрашивание',       shortName: 'В окрашивание',   color: '#0891b2', icon: 'fa-arrow-right',         category: 'manual' },
+    { id: 'painting',           name: 'Окрашивание',                  shortName: 'Окрашивание',     color: '#7c3aed', icon: 'fa-paint-roller',        category: 'manual' },
+    { id: 'take_from_paint',    name: 'Забрать из окрашивания',       shortName: 'Из окрашивания',  color: '#0e7490', icon: 'fa-arrow-left',          category: 'manual' },
+    { id: 'packing',            name: 'Упаковка товара',              shortName: 'Упаковка',        color: '#16a34a', icon: 'fa-boxes-packing',       category: 'manual' },
+    { id: 'delivery_to_office', name: 'ДОСТАВКА ДО ОФИСА',            shortName: 'Доставка в офис', color: '#ec4899', icon: 'fa-car',                 category: 'manual' },
+    { id: 'shipping',           name: 'Отгрузка товара',              shortName: 'Отгрузка',        color: '#e11d48', icon: 'fa-truck-fast',          category: 'deadline' },
+    { id: 'maintenance',        name: 'Профилактика принтера',        shortName: 'Профилактика',    color: '#9333ea', icon: 'fa-screwdriver-wrench',  category: 'maintenance' },
+    { id: 'other',              name: 'Иное',                         shortName: 'Иное',            color: '#eab308', icon: 'fa-note-sticky',         category: 'other' },
 ];
 
 /* ============================================================
@@ -1045,11 +1086,29 @@ function showNewOrdersRegisteredAlert(newOrdersList) {
         return `<div style="margin-bottom:3px;">• <b>${cust}</b>${req}${dt}</div>`;
     }).join('');
     showUrgentAlert({
-        title: `Пользователь ${userName}, обратите внимание, в системе зарегистрирован новый заказ!`,
+        title: `Пользователь ${userName}, обратите внимание, в системе зарегистрирован новый размещенный в 1С заказ!`,
         detailsHtml: itemsHtml,
         okLabel: 'ОК',
         seconds: 2,
         iconClass: 'fa-circle-exclamation',
+    });
+}
+function showPlannedOrdersRegisteredAlert(plannedOrdersList) {
+    if (!Array.isArray(plannedOrdersList) || plannedOrdersList.length === 0) return;
+    const userName = state.currentUser ? state.currentUser.name : 'Пользователь';
+    const itemsHtml = plannedOrdersList.map(o => {
+        const cust = escapeHtml(o.customer || 'Без клиента');
+        const req = o.requestNumber ? ' · заявка <b>' + escapeHtml(o.requestNumber) + '</b>' : '';
+        const plSt = (o.stages || []).find(s => isPlannedOrderActivity(s.activityId) && !isStageCompleted(s));
+        const dt = plSt && plSt.date ? ' · ' + escapeHtml(plSt.date) : '';
+        return `<div style="margin-bottom:3px;">• <b>${cust}</b>${req}${dt}</div>`;
+    }).join('');
+    showUrgentAlert({
+        title: `Пользователь ${userName}, обратите внимание, в системе появился планируемый заказ!`,
+        detailsHtml: itemsHtml,
+        okLabel: 'ОК',
+        seconds: 2,
+        iconClass: 'fa-hourglass-half',
     });
 }
 function isStageCompleted(stage) {
@@ -1062,7 +1121,14 @@ function isNewOrderActivity(activityId) {
     if (!activityId) return false;
     if (activityId === 'new_order') return true;
     const act = state.activities.find(a => a.id === activityId);
-    return !!(act && (act.name || '').trim().toLowerCase() === 'новый заказ');
+    const nm = (act && act.name || '').trim().toLowerCase();
+    return nm === 'новый заказ' || nm === 'новый размещенный в 1с заказ';
+}
+function isPlannedOrderActivity(activityId) {
+    if (!activityId) return false;
+    if (activityId === 'planned_order') return true;
+    const act = state.activities.find(a => a.id === activityId);
+    return !!(act && (act.name || '').trim().toLowerCase() === 'планируемый заказ');
 }
 function isPackingActivity(activityId) {
     if (!activityId) return false;
@@ -1074,6 +1140,14 @@ function hasActiveNewOrderStages() {
     for (const o of (state.orders || [])) {
         for (const s of (o.stages || [])) {
             if (isNewOrderActivity(s.activityId) && !isStageCompleted(s)) return true;
+        }
+    }
+    return false;
+}
+function hasActivePlannedOrderStages() {
+    for (const o of (state.orders || [])) {
+        for (const s of (o.stages || [])) {
+            if (isPlannedOrderActivity(s.activityId) && !isStageCompleted(s)) return true;
         }
     }
     return false;
@@ -1094,6 +1168,26 @@ function _findNewlyAddedNewOrders(prevOrders, nextOrders) {
         const activeNewStages = (o.stages || []).filter(s => isNewOrderActivity(s.activityId) && !isStageCompleted(s));
         if (activeNewStages.length === 0) continue;
         const isBrandNew = !prevOrderHasActive.has(o.id) || activeNewStages.some(s => s.id && !prevStageKeys.has(o.id + '::' + s.id));
+        if (isBrandNew) found.push(o);
+    }
+    return found;
+}
+function _findNewlyAddedPlannedOrders(prevOrders, nextOrders) {
+    const prevOrderHasActive = new Set();
+    const prevStageKeys = new Set();
+    for (const o of (prevOrders || [])) {
+        for (const s of (o.stages || [])) {
+            if (isPlannedOrderActivity(s.activityId) && !isStageCompleted(s)) {
+                prevOrderHasActive.add(o.id);
+                if (s.id) prevStageKeys.add(o.id + '::' + s.id);
+            }
+        }
+    }
+    const found = [];
+    for (const o of (nextOrders || [])) {
+        const activePlannedStages = (o.stages || []).filter(s => isPlannedOrderActivity(s.activityId) && !isStageCompleted(s));
+        if (activePlannedStages.length === 0) continue;
+        const isBrandNew = !prevOrderHasActive.has(o.id) || activePlannedStages.some(s => s.id && !prevStageKeys.has(o.id + '::' + s.id));
         if (isBrandNew) found.push(o);
     }
     return found;
@@ -2261,7 +2355,7 @@ function initCalendar() {
         editable: _isEditor(), eventDurationEditable: _isEditor(), eventStartEditable: _isEditor(), eventResizableFromStart: _isEditor(), selectable: _isEditor(),
         eventDisplay: 'block', dayMaxEventRows: 4, moreLinkClick: 'popover',
         eventOrder: function (a, b) {
-            const getPrio = (id) => { if (id === 'new_order') return -1; if (id === 'print_start') return 0; if (id === 'shipping') return 999; const idx = state.activities.findIndex(x => x.id === id); return 10 + (idx >= 0 ? idx : 999); };
+            const getPrio = (id) => { if (id === 'planned_order') return -2; if (id === 'new_order') return -1; if (id === 'print_start') return 0; if (id === 'shipping') return 999; const idx = state.activities.findIndex(x => x.id === id); return 10 + (idx >= 0 ? idx : 999); };
             const diff = getPrio(a.extendedProps.activityId) - getPrio(b.extendedProps.activityId);
             if (diff !== 0) return diff;
             return (a.title || '').localeCompare(b.title || '');
@@ -2425,7 +2519,7 @@ function correctStageOrder(order) {
     }
     const lastShippingDate = shippings.length > 0 ? shippings.map(s => s.date).sort().reverse()[0] : null;
     for (const st of order.stages) {
-        if (st.activityId === 'print_start' || st.activityId === 'shipping' || st.activityId === 'new_order' || st.activityId === 'maintenance') continue;
+        if (st.activityId === 'print_start' || st.activityId === 'shipping' || st.activityId === 'new_order' || st.activityId === 'planned_order' || st.activityId === 'maintenance' || st.activityId === 'other') continue;
         if (st.date < firstPrintDate) {
             const oldDate = st.date; st.date = firstPrintDate;
             if (st.endDate && st.endDate < st.date) st.endDate = null;
@@ -2479,19 +2573,21 @@ function buildEventsArray() {
             const hasEnd = isValidISODate(stage.endDate) && stage.endDate > stage.date;
             const completed = isStageCompleted(stage);
             const isActiveNewOrder = isNewOrderActivity(stage.activityId) && !completed;
+            const isActivePlannedOrder = isPlannedOrderActivity(stage.activityId) && !completed;
             let titleMain = '';
             if (order.customer || order.requestNumber) {
                 titleMain = state.titleMode === 'request' ? (order.requestNumber || '?') : (order.customer || '?');
             }
             let stageLabel = act.shortName || act.name;
             if (stage.activityId === 'print_start' && multiPrint && printMap[stage.id]) stageLabel = 'Запуск №' + printMap[stage.id];
-            const prefix = completed ? '✓ ' : (isActiveNewOrder ? '❗ ' : '');
+            const prefix = completed ? '✓ ' : (isActiveNewOrder ? '❗ ' : (isActivePlannedOrder ? '🟠 ' : ''));
             const title = prefix + (titleMain ? (titleMain + ' · ' + stageLabel) : stageLabel);
             const bgColor = completed ? COMPLETED_STAGE_COLOR : act.color;
             const classNames = [];
             if (isDimmed) classNames.push('fc-event-dimmed');
             if (completed) classNames.push('fc-event-completed');
             if (isActiveNewOrder) classNames.push('fc-event-new-order-blink');
+            if (isActivePlannedOrder) classNames.push('fc-event-planned-order-blink');
             if (order.hidden) classNames.push('hidden-order-event');
             const evObj = {
                 id: stage.id || uid(), title, start: stage.date, allDay: true,
@@ -2619,7 +2715,7 @@ function renderKPIs() {
             if (stage && stage.date && counts[stage.activityId] !== undefined) {
                 counts[stage.activityId]++;
                 if (order.hidden) hiddenCounts[stage.activityId]++; else normalCounts[stage.activityId]++;
-                if (isNewOrderActivity(stage.activityId) && !isStageCompleted(stage)) {
+                if ((isNewOrderActivity(stage.activityId) || isPlannedOrderActivity(stage.activityId)) && !isStageCompleted(stage)) {
                     activeNewOrderCounts[stage.activityId]++;
                 }
             }
@@ -2627,7 +2723,9 @@ function renderKPIs() {
     }
     let html = `<div class="kpi-card" onclick="showKPIDetails('orders')" title="Все заказы"><div><div class="kpi-label">Заказов в плане</div><div class="kpi-value">${(hiddenModeActive && hiddenOrderTotal > 0) ? normalOrderTotal + ' <span class="kpi-hidden-part">[' + hiddenOrderTotal + ']</span>' : normalOrderTotal}</div></div><i class="fa-solid fa-file-invoice kpi-icon" style="color:var(--accent-blue);"></i></div>`;
     for (const act of state.activities) {
-        const blinkCls = (isNewOrderActivity(act.id) && (activeNewOrderCounts[act.id] || 0) > 0) ? ' kpi-new-order-blink' : '';
+        let blinkCls = '';
+        if (isNewOrderActivity(act.id) && (activeNewOrderCounts[act.id] || 0) > 0) blinkCls = ' kpi-new-order-blink';
+        else if (isPlannedOrderActivity(act.id) && (activeNewOrderCounts[act.id] || 0) > 0) blinkCls = ' kpi-planned-order-blink';
         html += `<div class="kpi-card${blinkCls}" onclick="showKPIDetails('${act.id}')" title="${escapeHtml(act.name)}"><div><div class="kpi-label">${escapeHtml(act.name)}</div><div class="kpi-value" style="color:${act.color};">${(hiddenModeActive && (hiddenCounts[act.id] || 0) > 0) ? (normalCounts[act.id] || 0) + ' <span class="kpi-hidden-part">[' + hiddenCounts[act.id] + ']</span>' : (counts[act.id] || 0)}</div></div><i class="fa-solid ${act.icon || 'fa-circle'} kpi-icon" style="color:${act.color};"></i></div>`;
     }
     bar.innerHTML = html;
@@ -2664,12 +2762,16 @@ function showKPIDetails(type) {
 function renderLegend() {
     const bar = document.getElementById('legend-bar');
     const hasNewOrders = hasActiveNewOrderStages();
+    const hasPlannedOrders = hasActivePlannedOrderStages();
     const chips = state.activities.map(a => {
         const isActive = state.activeFilter && state.activeFilter.type === 'activity' && state.activeFilter.value === a.id;
-        const blinkCls = (isNewOrderActivity(a.id) && hasNewOrders) ? ' legend-new-order-blink' : '';
-        return `<span class="legend-chip ${isActive ? 'active-filter' : ''}${blinkCls}" style="background:${a.color}20;color:${a.color};border-color:${a.color}40;" onclick="toggleActivityFilter('${a.id}')"><i class="fa-solid ${a.icon || 'fa-circle'}" style="font-size:9px;"></i> ${escapeHtml(a.name)}</span>`;
+        let blinkCls = '';
+        if (isNewOrderActivity(a.id) && hasNewOrders) blinkCls = ' legend-new-order-blink';
+        else if (isPlannedOrderActivity(a.id) && hasPlannedOrders) blinkCls = ' legend-planned-order-blink';
+        const label = a.shortName || a.name;
+        return `<span class="legend-chip ${isActive ? 'active-filter' : ''}${blinkCls}" title="${escapeHtml(a.name)}" style="background:${a.color}20;color:${a.color};border-color:${a.color}40;" onclick="toggleActivityFilter('${a.id}')"><i class="fa-solid ${a.icon || 'fa-circle'}" style="font-size:9px;"></i> ${escapeHtml(label)}</span>`;
     }).join('');
-    bar.innerHTML = `<button class="legend-toggle" id="title-toggle-btn" onclick="toggleTitleMode()"></button><span style="width:1px;height:18px;background:var(--border);margin:0 4px;"></span>` + chips + `<span class="legend-chip" style="background:var(--bg-hover);color:var(--text-muted);margin-left:auto;" onclick="clearFilter()"><i class="fa-solid fa-xmark"></i> Сбросить</span>`;
+    bar.innerHTML = `<button class="legend-toggle" id="title-toggle-btn" onclick="toggleTitleMode()"></button><span style="width:1px;height:16px;background:var(--border);margin:0 2px;flex-shrink:0;"></span>` + chips + `<span class="legend-chip" style="background:var(--bg-hover);color:var(--text-muted);margin-left:auto;" onclick="clearFilter()"><i class="fa-solid fa-xmark"></i> Сбросить</span>`;
     updateTitleToggleBtn();
 }
 function toggleActivityFilter(actId) { state.activeFilter = (state.activeFilter && state.activeFilter.value === actId) ? null : { type: 'activity', value: actId }; renderLegend(); refetchEvents(); }
@@ -2768,6 +2870,9 @@ function openOrderModal(orderId = null, opts = {}) {
         if (opts.maintenance) {
             title.textContent = 'Профилактика принтера';
             addStageRow({ activityId: 'maintenance', date: today(), assigneeName: 'Юрий', comment: '' });
+        } else if (opts.other) {
+            title.textContent = 'Иное';
+            addStageRow({ activityId: 'other', date: today(), assigneeName: 'Юрий', comment: '' });
         } else {
             title.textContent = 'Новый заказ';
             addStageRow({ activityId: 'print_start', date: today(), assigneeName: 'Юрий', comment: '' });
@@ -2788,6 +2893,7 @@ function openOrderModal(orderId = null, opts = {}) {
     modal.classList.add('open');
 }
 function openMaintenanceModal() { openOrderModal(null, { maintenance: true }); }
+function openOtherModal() { openOrderModal(null, { other: true }); }
 function addStageRow(stage = null) {
     const container = document.getElementById('stages-container');
     let defaultDate = today();
@@ -2964,8 +3070,8 @@ function handleOrderSubmit(e) {
     });
     if (error) { showToast(error, 'error'); return; }
     if (stages.length === 0) { showToast('Добавьте хотя бы один этап', 'error'); return; }
-    const hasNonMaintenance = stages.some(s => s.activityId !== 'maintenance');
-    if (hasNonMaintenance && (!customer || !requestNumber)) { showToast('Для обычных заказов клиент и заявка обязательны', 'error'); return; }
+    const hasNonStandalone = stages.some(s => s.activityId !== 'maintenance' && s.activityId !== 'other');
+    if (hasNonStandalone && (!customer || !requestNumber)) { showToast('Для обычных заказов клиент и заявка обязательны', 'error'); return; }
     const orderData = {
         id: id || uid(), customer, requestNumber,
         kp: document.getElementById('order-kp').value.trim(),
@@ -3007,13 +3113,22 @@ function handleOrderSubmit(e) {
         const stageSummary = stages.map(s => `${getActName(s.activityId)} (${_formatStageRange(s.date, s.endDate)})`).join(', ');
         addLog(orderData, 'Заказ создан: ' + stageSummary);
         state.orders.push(orderData);
-        const orderLabel = (customer || requestNumber || 'Профилактика') + (customer && requestNumber ? ' (заявка ' + requestNumber + ')' : '');
+        const standaloneLabel = stages.every(s => s.activityId === 'other') ? 'Иное' : 'Профилактика';
+        const orderLabel = (customer || requestNumber || standaloneLabel) + (customer && requestNumber ? ' (заявка ' + requestNumber + ')' : '');
         addAuditLog('create_order', `Создан заказ «${orderLabel}»: этапы — ${stageSummary}`, { orderId: orderData.id, customer, requestNumber, stagesCount: stages.length });
         markDirty();
         showToast('Заказ добавлен', 'success');
     }
     closeModal('modal-order'); renderAll();
     if (shouldAlertPackingWriteoff) showPackingWriteoffAlert();
+    if (!id) {
+        if (stages.some(s => isNewOrderActivity(s.activityId) && !isStageCompleted(s))) {
+            showNewOrdersRegisteredAlert([orderData]);
+        }
+        if (stages.some(s => isPlannedOrderActivity(s.activityId) && !isStageCompleted(s))) {
+            showPlannedOrdersRegisteredAlert([orderData]);
+        }
+    }
 }
 function deleteOrder() {
     if (!_isEditor()) { showToast('Только просмотр', 'error'); return; }
@@ -3211,8 +3326,8 @@ function validateData(data) {
     for (const o of data.orders) {
         if (!o.id) throw new Error('Заказ без id');
         if (!Array.isArray(o.stages)) throw new Error('Заказ без stages');
-        const hasNonMaint = o.stages.some(s => s.activityId !== 'maintenance');
-        if (hasNonMaint && (!o.customer || !o.requestNumber)) throw new Error('Заказ без customer/requestNumber');
+        const hasNonStandalone = o.stages.some(s => s.activityId !== 'maintenance' && s.activityId !== 'other');
+        if (hasNonStandalone && (!o.customer || !o.requestNumber)) throw new Error('Заказ без customer/requestNumber');
     }
     return true;
 }
@@ -3239,6 +3354,10 @@ function applyImportedData(data, fromYandex = false) {
     const newlyFoundNewOrders = _findNewlyAddedNewOrders(prevOrdersSnapshot, state.orders);
     if (newlyFoundNewOrders.length > 0) {
         setTimeout(() => showNewOrdersRegisteredAlert(newlyFoundNewOrders), 200);
+    }
+    const newlyFoundPlannedOrders = _findNewlyAddedPlannedOrders(prevOrdersSnapshot, state.orders);
+    if (newlyFoundPlannedOrders.length > 0) {
+        setTimeout(() => showPlannedOrdersRegisteredAlert(newlyFoundPlannedOrders), 250);
     }
     setTimeout(checkOldOrders, 600);
     showToast('Загружено: ' + state.orders.length + ' заказов, ' + state.activities.length + ' этапов', 'success');
@@ -3500,8 +3619,15 @@ function _ensureAllDefaults() {
     });
     if (state.activities.length !== beforeA) changed = true;
 
-    // 3. Дедупликация служебных этапов по имени (на случай разных id)
-    const defaultActivityNames = ['новый заказ', 'передать в окрашивание', 'забрать из окрашивания', 'доставка до офиса', 'профилактика принтера'];
+    // 3. Миграция названия этапа new_order и дедупликация служебных этапов по имени
+    for (const a of state.activities) {
+        if (a.id === 'new_order' && (a.name || '').trim().toLowerCase() === 'новый заказ') {
+            a.name = 'Новый размещенный в 1С заказ';
+            a.shortName = 'В 1С заказ';
+            changed = true;
+        }
+    }
+    const defaultActivityNames = ['новый заказ', 'новый размещенный в 1с заказ', 'планируемый заказ', 'передать в окрашивание', 'забрать из окрашивания', 'доставка до офиса', 'профилактика принтера', 'иное'];
     const seenDefault = new Set();
     const beforeA2 = state.activities.length;
     state.activities = state.activities.filter(a => {
@@ -3515,8 +3641,12 @@ function _ensureAllDefaults() {
     if (state.activities.length !== beforeA2) changed = true;
 
     // 4. Добавляем отсутствующие обязательные этапы
-    if (!state.activities.some(a => a.id === 'new_order' || (a.name || '').toLowerCase().trim() === 'новый заказ')) {
-        state.activities.unshift({ id: 'new_order', name: 'НОВЫЙ ЗАКАЗ', shortName: 'НОВЫЙ ЗАКАЗ', color: '#ef4444', icon: 'fa-circle-exclamation', category: 'alert' });
+    if (!state.activities.some(a => a.id === 'new_order' || (a.name || '').toLowerCase().trim() === 'новый размещенный в 1с заказ')) {
+        state.activities.unshift({ id: 'new_order', name: 'Новый размещенный в 1С заказ', shortName: 'В 1С заказ', color: '#ef4444', icon: 'fa-circle-exclamation', category: 'alert' });
+        changed = true;
+    }
+    if (!state.activities.some(a => a.id === 'planned_order' || (a.name || '').toLowerCase().trim() === 'планируемый заказ')) {
+        state.activities.unshift({ id: 'planned_order', name: 'Планируемый заказ', shortName: 'Планируемый', color: '#ff5f00', icon: 'fa-hourglass-half', category: 'alert' });
         changed = true;
     }
     if (!state.activities.some(a => a.id === 'submit_to_paint')) {
@@ -3539,6 +3669,10 @@ function _ensureAllDefaults() {
     }
     if (!state.activities.some(a => a.id === 'maintenance')) {
         state.activities.push({ id: 'maintenance', name: 'Профилактика принтера', shortName: 'Профилактика', color: '#9333ea', icon: 'fa-screwdriver-wrench', category: 'maintenance' });
+        changed = true;
+    }
+    if (!state.activities.some(a => a.id === 'other' || (a.name || '').toLowerCase().trim() === 'иное')) {
+        state.activities.push({ id: 'other', name: 'Иное', shortName: 'Иное', color: '#eab308', icon: 'fa-note-sticky', category: 'other' });
         changed = true;
     }
 
