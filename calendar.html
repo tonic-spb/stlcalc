@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>3D-Print Календарь Аврора — v18.3 [021226124200]</title>
+<title>3D-Print Календарь Аврора — v18.4 [031226155500]</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,15 +87,51 @@ select.filter-select { padding: 6px 8px; border: 1px solid var(--border); border
 .legend-toggle:hover { background: #bfdbfe; }
 .legend-toggle.request-mode { background: var(--accent-amber); border-color: var(--accent-amber); color: #fff; }
 
-#calendar-wrap { flex: 1; min-height: 500px; padding: 10px 14px; display: flex; flex-direction: column; overflow: auto; }
-#calendar { flex: 1; min-height: 720px; }
+#calendar-wrap { flex: 1; min-height: 500px; padding: 10px 14px 6px; display: flex; flex-direction: column; overflow: auto; position: relative; }
+#calendar { flex: 1; min-height: 680px; }
 
 .fc { --fc-page-bg-color: var(--bg-panel); --fc-neutral-bg-color: var(--bg-panel-soft); --fc-border-color: var(--border); --fc-today-bg-color: #eff6ff; --fc-event-bg-color: var(--accent-blue); --fc-event-border-color: var(--accent-blue); font-size: 11px; }
-.fc .fc-multimonth { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; }
+.fc .fc-multimonth { display: grid !important; grid-template-columns: var(--mm-cols, 1fr 1fr 1fr) !important; gap: 8px !important; width: 100% !important; position: relative; }
 .fc .fc-multimonth-month { min-width: 0 !important; width: 100% !important; }
-.fc .fc-multimonth-title { font-size: 13px; font-weight: 800; color: var(--text-primary); background: var(--bg-panel-soft); padding: 6px 0; border-bottom: 1px solid var(--border); text-align: center; }
+.fc .fc-multimonth-title { font-size: 13px; font-weight: 800; color: var(--text-primary); background: var(--bg-panel-soft); padding: 6px 0; border-bottom: 1px solid var(--border); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fc .fc-multimonth-daygrid-table { width: 100% !important; table-layout: fixed !important; }
-.fc .fc-multimonth .fc-daygrid-day-frame { min-height: 72px; }
+.fc .fc-multimonth .fc-daygrid-day-frame,
+.fc .fc-dayGridMonth-view .fc-daygrid-day-frame { min-height: var(--cal-day-min-h, 72px) !important; }
+
+/* Ручки изменения ширины месяцев и высоты календаря */
+.mm-col-resizer {
+    position: absolute; top: 0; bottom: 0; width: 12px; margin-left: -6px;
+    cursor: col-resize; z-index: 45; display: flex; align-items: center; justify-content: center;
+    user-select: none; touch-action: none;
+}
+.mm-col-resizer::before {
+    content: ""; width: 3px; height: 48px; border-radius: 3px;
+    background: var(--border-strong); transition: background .15s, height .15s, width .15s;
+}
+.mm-col-resizer:hover::before,
+.mm-col-resizer.active::before {
+    background: var(--accent-blue); width: 4px; height: 84px;
+    box-shadow: 0 0 0 2px var(--accent-blue-soft);
+}
+.cal-height-resizer {
+    height: 14px; margin-top: 4px; cursor: ns-resize; user-select: none; touch-action: none;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    border-radius: 7px; background: var(--bg-panel); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 10px; font-weight: 600; transition: all .15s;
+}
+.cal-height-resizer:hover,
+.cal-height-resizer.active {
+    background: var(--accent-blue-soft); border-color: var(--accent-blue); color: var(--accent-blue);
+}
+.cal-height-resizer .grip-bar {
+    width: 44px; height: 4px; border-radius: 3px; background: currentColor; opacity: 0.65;
+}
+.cal-size-reset-btn {
+    padding: 1px 7px; font-size: 10px; font-weight: 700; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--bg-panel); color: var(--text-secondary);
+    cursor: pointer; font-family: inherit;
+}
+.cal-size-reset-btn:hover { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
 .fc .fc-daygrid-day-number { font-size: 10px; font-weight: 700; color: var(--text-secondary); padding: 1px 3px; }
 .fc .fc-day-today .fc-daygrid-day-number { color: var(--accent-blue); background: var(--accent-blue-soft); border-radius: 4px; }
 .fc .fc-event { display: block !important; visibility: visible !important; opacity: 1; cursor: pointer; font-size: 9px; line-height: 1.2; padding: 0 3px; margin: 0 0 1px 0; min-height: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px solid rgba(15,23,42,.35) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); transition: opacity .15s, filter .15s, box-shadow .15s, transform .15s; }
@@ -305,7 +341,7 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
         <img id="topLogoAT" class="top-logo" alt="Аврора Карбон" title="Аврора Карбон Технолоджи">
     </div>
     <div class="app-title-wrap">
-        <div class="app-title">3D-Print Календарь Аврора <span style="font-size:10px;color:var(--text-muted);font-weight:600;">v18.3</span></div>
+        <div class="app-title">3D-Print Календарь Аврора <span style="font-size:10px;color:var(--text-muted);font-weight:600;">v18.4</span></div>
         <div class="app-subtitle">Планирование запусков, постобработки и отгрузок</div>
     </div>
 
@@ -353,7 +389,15 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
 
 <div class="legend-bar" id="legend-bar"></div>
 
-<main id="calendar-wrap"><div id="calendar"></div></main>
+<main id="calendar-wrap">
+    <div id="calendar"></div>
+    <div class="cal-height-resizer" id="cal-height-resizer" title="Потяните вниз или вверх, чтобы изменить высоту ячеек дней (двойной клик — сбросить)">
+        <span class="grip-bar"></span>
+        <span id="cal-size-hint">Потяните вниз для увеличения высоты дней</span>
+        <span class="grip-bar"></span>
+        <button type="button" class="cal-size-reset-btn is-hidden" id="cal-size-reset-btn" onclick="resetCalendarLayoutSizes(event)">Сбросить размер</button>
+    </div>
+</main>
 
 <footer>
     <div class="accordion" id="acc-faq">
@@ -384,13 +428,18 @@ footer { background: var(--bg-panel); border-top: 1px solid var(--border); paddi
         <div class="accordion-header" onclick="toggleAccordion('acc-history')"><span><i class="fa-solid fa-code-branch" style="color:var(--accent-teal);margin-right:6px;"></i> История версий и информация</span><i class="fa-solid fa-chevron-down arrow"></i></div>
         <div class="accordion-body">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-bottom:10px;font-weight:600;color:var(--text-primary);">
-                <span>Версия: <strong>v18.3</strong></span>
-                <span>Штамп: <strong>021226124200</strong></span>
+                <span>Версия: <strong>v18.4</strong></span>
+                <span>Штамп: <strong>031226155500</strong></span>
                 <span>Формат: <strong>JSON MES-3D v18</strong></span>
                 <span>Автор: <strong>Фомин Антон</strong></span>
                 <span>Связь: <span id="author-email-spoiler"><button type="button" class="btn btn-sm btn-soft" onclick="revealAuthorEmail()" style="padding:2px 8px;font-size:11px;"><i class="fa-solid fa-envelope"></i> Показать e-mail</button></span></span>
             </div>
             <div style="border-top:1px solid var(--border);padding-top:8px;">
+                <strong style="color:var(--text-primary);">[v18.4 — 031226155500]</strong>
+                <ul style="margin-top:4px;margin-bottom:8px;">
+                    <li><b>Новое:</b> календарь можно плавно растягивать по высоте вниз за нижнюю границу — строки недель автоматически увеличиваются по высоте и раскрывают больше активностей в каждом дне.</li>
+                    <li><b>Новое:</b> в режиме «3 месяца» добавлены вертикальные разделители между месяцами — перетаскиванием мышкой можно расширить интересующий месяц и сузить остальные.</li>
+                </ul>
                 <strong style="color:var(--text-primary);">[v18.3 — 021226124200]</strong>
                 <ul style="margin-top:4px;margin-bottom:8px;">
                     <li><b>Изменено:</b> этап «НОВЫЙ ЗАКАЗ» переименован в «Новый размещенный в 1С заказ».</li>
@@ -784,8 +833,8 @@ function revealAuthorEmail() {
 /* ============================================================
    КОНСТАНТЫ
    ============================================================ */
-const APP_VERSION = 'v18.3';
-const APP_CODE = '021226124200';
+const APP_VERSION = 'v18.4';
+const APP_CODE = '031226155500';
 const DEFAULT_PRINT_TYPE = 'SLS';
 const DEFAULT_PRINTER_NAME = 'P360 TPM3D';
 const DEFAULT_MATERIAL_NAME = 'PA12 GF30';
@@ -2434,7 +2483,7 @@ function initCalendar() {
         views: { multiMonthThreeMonth: { type: 'multiMonth', duration: { months: 3 } } },
         locale: 'ru', firstDay: 1, headerToolbar: false, height: 'auto', contentHeight: 'auto',
         editable: _isEditor(), eventDurationEditable: _isEditor(), eventStartEditable: _isEditor(), eventResizableFromStart: _isEditor(), selectable: _isEditor(),
-        eventDisplay: 'block', dayMaxEventRows: 4, moreLinkClick: 'popover',
+        eventDisplay: 'block', dayMaxEventRows: true, moreLinkClick: 'popover',
         eventOrder: function (a, b) {
             const getPrio = (id) => { if (id === 'planned_order') return -2; if (id === 'new_order') return -1; if (id === 'print_start') return 0; if (id === 'shipping') return 999; const idx = state.activities.findIndex(x => x.id === id); return 10 + (idx >= 0 ? idx : 999); };
             const diff = getPrio(a.extendedProps.activityId) - getPrio(b.extendedProps.activityId);
@@ -2468,12 +2517,244 @@ function initCalendar() {
                 info.el.addEventListener('mouseleave', _clearOrderHighlight);
             }
         },
-        eventsSet: function () { setTimeout(attachHoverExpand, 60); },
+        eventsSet: function () {
+            setTimeout(() => {
+                attachHoverExpand();
+                syncMultiMonthResizers();
+                applyCustomRowHeights();
+            }, 60);
+        },
         eventDrop: handleEventDrop,
         eventResize: handleEventResize,
     });
     state.calendar.render();
-    setTimeout(attachHoverExpand, 300);
+    initCalendarInteractiveResize();
+    setTimeout(() => {
+        attachHoverExpand();
+        syncMultiMonthResizers();
+        applyCustomRowHeights();
+    }, 300);
+}
+
+/* ============================================================
+   ИНТЕРАКТИВНОЕ РАСТЯГИВАНИЕ КАЛЕНДАРЯ ПО ВЫСОТЕ И ШИРИНЕ МЕСЯЦЕВ
+   ============================================================ */
+let _calExtraHeightPx = 0;
+let _mmWeights = [1, 1, 1];
+const _CAL_DEFAULT_DAY_H = 72;
+
+function _updateSizeResetBtn() {
+    const btn = document.getElementById('cal-size-reset-btn');
+    const hint = document.getElementById('cal-size-hint');
+    const isModified = _calExtraHeightPx > 2 || Math.abs(_mmWeights[0] - 1) > 0.03 || Math.abs(_mmWeights[1] - 1) > 0.03 || Math.abs(_mmWeights[2] - 1) > 0.03;
+    if (btn) btn.classList.toggle('is-hidden', !isModified);
+    if (hint) {
+        hint.textContent = _calExtraHeightPx > 2
+            ? `Высота ячеек увеличена (+${Math.round(_calExtraHeightPx)} px) — потяните вниз/вверх`
+            : 'Потяните вниз для увеличения высоты дней (между месяцами — для ширины)';
+    }
+}
+
+function applyCustomRowHeights() {
+    const calEl = document.getElementById('calendar');
+    if (!calEl) return;
+    const minDayH = Math.max(_CAL_DEFAULT_DAY_H, Math.round(_CAL_DEFAULT_DAY_H + _calExtraHeightPx));
+    calEl.style.setProperty('--cal-day-min-h', minDayH + 'px');
+
+    // Распределяем дополнительную высоту пропорционально количеству событий в каждой неделе,
+    // чтобы недели, где много активностей, росли сильнее и показывали больше строк без "+ ещё"
+    const tables = calEl.querySelectorAll('.fc-multimonth-daygrid-table, .fc-dayGridMonth-view .fc-daygrid-body table');
+    tables.forEach(tbl => {
+        const rows = Array.from(tbl.querySelectorAll('tbody > tr'));
+        if (!rows.length) return;
+        const rowWeights = rows.map(tr => {
+            const cells = Array.from(tr.querySelectorAll('td.fc-daygrid-day'));
+            let maxEvents = 1;
+            cells.forEach(td => {
+                const ds = td.dataset.date;
+                if (!ds) return;
+                const cnt = getAllEventsForDate(ds).length;
+                if (cnt > maxEvents) maxEvents = cnt;
+            });
+            return maxEvents;
+        });
+        const avgWeight = rowWeights.reduce((a, b) => a + b, 0) / rowWeights.length || 1;
+        rows.forEach((tr, idx) => {
+            const frames = tr.querySelectorAll('.fc-daygrid-day-frame');
+            if (_calExtraHeightPx <= 2) {
+                frames.forEach(f => { f.style.height = ''; f.style.minHeight = ''; });
+                return;
+            }
+            const factor = Math.max(0.65, Math.min(2.2, rowWeights[idx] / avgWeight));
+            const targetH = Math.round(_CAL_DEFAULT_DAY_H + _calExtraHeightPx * factor);
+            frames.forEach(f => {
+                f.style.minHeight = targetH + 'px';
+                f.style.height = targetH + 'px';
+            });
+        });
+    });
+
+    if (state.calendar) {
+        try { state.calendar.updateSize(); } catch (e) {}
+    }
+    _updateSizeResetBtn();
+}
+
+function applyMultiMonthWidths() {
+    const mm = document.querySelector('#calendar .fc-multimonth');
+    if (!mm) return;
+    mm.style.setProperty('--mm-cols', `${_mmWeights[0].toFixed(4)}fr ${_mmWeights[1].toFixed(4)}fr ${_mmWeights[2].toFixed(4)}fr`);
+    positionMultiMonthResizers();
+    if (state.calendar) {
+        try { state.calendar.updateSize(); } catch (e) {}
+    }
+    _updateSizeResetBtn();
+}
+
+function positionMultiMonthResizers() {
+    const mm = document.querySelector('#calendar .fc-multimonth');
+    if (!mm) return;
+    const months = mm.querySelectorAll(':scope > .fc-multimonth-month');
+    const r1 = mm.querySelector('.mm-col-resizer[data-idx="0"]');
+    const r2 = mm.querySelector('.mm-col-resizer[data-idx="1"]');
+    if (months.length < 3 || !r1 || !r2) return;
+    const mmRect = mm.getBoundingClientRect();
+    const m0Rect = months[0].getBoundingClientRect();
+    const m1Rect = months[1].getBoundingClientRect();
+    const m2Rect = months[2].getBoundingClientRect();
+    // Если месяцы перестроились в 1 колонку на узком экране — скрываем разделители
+    if (Math.abs(m0Rect.top - m1Rect.top) > 20) {
+        r1.style.display = 'none';
+        r2.style.display = 'none';
+        return;
+    }
+    r1.style.display = 'flex';
+    r2.style.display = 'flex';
+    r1.style.left = ((m0Rect.right + m1Rect.left) / 2 - mmRect.left) + 'px';
+    r2.style.left = ((m1Rect.right + m2Rect.left) / 2 - mmRect.left) + 'px';
+}
+
+function syncMultiMonthResizers() {
+    const mm = document.querySelector('#calendar .fc-multimonth');
+    if (!mm) return;
+    const months = mm.querySelectorAll(':scope > .fc-multimonth-month');
+    if (months.length < 3) return;
+    if (!mm.querySelector('.mm-col-resizer')) {
+        [0, 1].forEach(idx => {
+            const handle = document.createElement('div');
+            handle.className = 'mm-col-resizer';
+            handle.dataset.idx = String(idx);
+            handle.title = 'Потяните влево/вправо, чтобы изменить ширину месяцев (двойной клик — выровнять)';
+            handle.addEventListener('mousedown', (e) => _startMonthColDrag(e, idx));
+            handle.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                _mmWeights = [1, 1, 1];
+                applyMultiMonthWidths();
+            });
+            mm.appendChild(handle);
+        });
+    }
+    applyMultiMonthWidths();
+}
+
+function _startMonthColDrag(e, idx) {
+    e.preventDefault();
+    e.stopPropagation();
+    const mm = document.querySelector('#calendar .fc-multimonth');
+    if (!mm) return;
+    const months = mm.querySelectorAll(':scope > .fc-multimonth-month');
+    if (months.length < 3) return;
+    const handle = mm.querySelector(`.mm-col-resizer[data-idx="${idx}"]`);
+    if (handle) handle.classList.add('active');
+
+    const startX = e.clientX;
+    const w0 = months[0].getBoundingClientRect().width;
+    const w1 = months[1].getBoundingClientRect().width;
+    const w2 = months[2].getBoundingClientRect().width;
+    const pairTotal = idx === 0 ? (w0 + w1) : (w1 + w2);
+    const minMonthPx = 110;
+
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+
+    const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        if (idx === 0) {
+            const nw0 = Math.max(minMonthPx, Math.min(pairTotal - minMonthPx, w0 + dx));
+            const nw1 = pairTotal - nw0;
+            _mmWeights = [nw0, nw1, w2];
+        } else {
+            const nw1 = Math.max(minMonthPx, Math.min(pairTotal - minMonthPx, w1 + dx));
+            const nw2 = pairTotal - nw1;
+            _mmWeights = [w0, nw1, nw2];
+        }
+        applyMultiMonthWidths();
+    };
+
+    const onUp = () => {
+        if (handle) handle.classList.remove('active');
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        setTimeout(attachHoverExpand, 80);
+    };
+
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+}
+
+function initCalendarInteractiveResize() {
+    const bar = document.getElementById('cal-height-resizer');
+    if (!bar || bar._resizeBound) return;
+    bar._resizeBound = true;
+
+    bar.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        e.preventDefault();
+        bar.classList.add('active');
+        const startY = e.clientY;
+        const startExtra = _calExtraHeightPx;
+        document.body.style.cursor = 'ns-resize';
+        document.body.style.userSelect = 'none';
+
+        const onMove = (ev) => {
+            const dy = ev.clientY - startY;
+            // Каждые ~5 px перетаскивания добавляют ~1 px к высоте ячейки дня (5 недель по вертикали)
+            _calExtraHeightPx = Math.max(0, Math.min(340, startExtra + dy / 4.2));
+            applyCustomRowHeights();
+        };
+
+        const onUp = () => {
+            bar.classList.remove('active');
+            document.body.style.cursor = '';
+            document.body.style.userSelect = '';
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+            setTimeout(() => {
+                attachHoverExpand();
+                positionMultiMonthResizers();
+            }, 80);
+        };
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+    });
+
+    bar.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button')) return;
+        _calExtraHeightPx = 0;
+        applyCustomRowHeights();
+    });
+}
+
+function resetCalendarLayoutSizes(e) {
+    if (e) e.stopPropagation();
+    _calExtraHeightPx = 0;
+    _mmWeights = [1, 1, 1];
+    applyCustomRowHeights();
+    applyMultiMonthWidths();
+    setTimeout(attachHoverExpand, 80);
 }
 
 /* ============================================================
@@ -3872,7 +4153,11 @@ window.addEventListener('resize', () => {
     resizeTimer = setTimeout(() => {
         if (state.calendar) state.calendar.render();
         hideDayEventsPopover();
-        setTimeout(attachHoverExpand, 100);
+        setTimeout(() => {
+            attachHoverExpand();
+            syncMultiMonthResizers();
+            applyCustomRowHeights();
+        }, 100);
     }, 200);
 });
 
